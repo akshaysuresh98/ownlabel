@@ -1,0 +1,27 @@
+{
+  "name": "report",
+  "private": true,
+  "version": "1.0.0",
+  "description": "White-label interactive report: ten sections, your colours, one HTML file.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"{lib,page}/**/*.test.ts\"",
+    "check:brand": "node scripts/check-brand.ts",
+    "check:data": "node scripts/check-data.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@types/node": "^22.14.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}
