@@ -1,0 +1,7 @@
+# Each app has its own list as well, so that it can be used without the others.
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
