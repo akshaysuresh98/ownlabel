@@ -1,0 +1,1414 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The page is a sheet of continuous printer paper: holes down both edges, and
+ * pale bars behind rows, which help the eye across a wide line of numbers.
+ * Bars only ever sit behind rows. The colours come from brand.config.ts.
+ *
+ * design-reason: mono-labels: data, code and output are set in the monospaced
+ * face because columns of figures line up in it. Labels and buttons are not.
+ */
+
+@layer base, layout, parts, print;
+
+@font-face {
+  font-family: 'Atkinson Fallback';
+  src: local('Arial');
+  ascent-override: 98.4%;
+  descent-override: 31.6%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    /* Type: six sizes. */
+    --small: 0.875rem;
+    --body: 1rem;
+    --lead: 1.1875rem;
+    --title: 1.375rem;
+    --figure: 1.875rem;
+    --headline: clamp(2.125rem, 1.55rem + 2.1vw, 3.375rem);
+
+    /* The strip with the holes, the space beside the text, and one printed row. */
+    --edge: 22px;
+    --gutter: 20px;
+    --row: 32px;
+    --radius: 3px;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --edge: 44px;
+      --gutter: 36px;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--body) / 1.5 var(--font);
+    overflow-wrap: break-word;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--headline);
+    letter-spacing: -0.022em;
+    line-height: 1.06;
+  }
+
+  h2 {
+    font-size: var(--title);
+    letter-spacing: -0.008em;
+  }
+
+  h3 {
+    font-size: var(--lead);
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea {
+    color: inherit;
+    font: inherit;
+  }
+
+  button,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover,
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  code,
+  pre {
+    font-family: var(--mono);
+    font-size: var(--small);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  h1:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--marker);
+    color: var(--on-marker);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer layout {
+  .paper {
+    position: relative;
+    min-height: 100dvh;
+    padding-inline: var(--edge);
+    background:
+      radial-gradient(circle, var(--holes) calc(var(--edge) * 0.15), transparent calc(var(--edge) * 0.15 + 0.6px)) left top / var(--edge) 38px repeat-y,
+      radial-gradient(circle, var(--holes) calc(var(--edge) * 0.15), transparent calc(var(--edge) * 0.15 + 0.6px)) right top / var(--edge) 38px repeat-y;
+  }
+
+  .stub,
+  .sheet {
+    min-width: 0;
+    padding: 32px var(--gutter) 48px;
+  }
+
+  /* Where the paper is meant to be torn. It goes through the bars, like it would on paper. */
+  .sheet {
+    position: relative;
+  }
+
+  .sheet::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 6px;
+    background: radial-gradient(circle, var(--holes) 1.3px, transparent 1.8px) left top / 9px 6px repeat-x;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1000px) {
+    .paper {
+      display: grid;
+      grid-template-columns: clamp(330px, 29vw, 430px) minmax(0, 1fr);
+    }
+
+    .stub {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      padding-top: 38px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    .sheet {
+      padding: 38px var(--gutter) 96px;
+    }
+
+    .sheet::before {
+      inset: 0 auto 0 0;
+      width: 6px;
+      height: auto;
+      background: radial-gradient(circle, var(--holes) 1.3px, transparent 1.8px) left top / 6px 9px repeat-y;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    :root {
+      --gutter: 48px;
+    }
+  }
+
+  .stub > * + * {
+    margin-top: 32px;
+  }
+
+  .drop-here {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    padding: 28px;
+    background: var(--marker);
+    color: var(--on-marker);
+    font-size: var(--title);
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+@layer parts {
+  /* Without this, a grid is as wide as the longest word or table in it, and on a phone the whole page with it. */
+  .setup,
+  .field,
+  .files li > span,
+  .thread,
+  .turns button,
+  .printout,
+  .sample,
+  .report-head,
+  .figures li,
+  .next-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ---- Small things ---- */
+
+  .name-dots {
+    fill: var(--ink);
+  }
+
+  .name-plain {
+    display: block;
+    font-size: var(--figure);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: var(--small);
+    line-height: 1.45;
+  }
+
+  .problem {
+    color: var(--alert);
+    font-weight: 600;
+  }
+
+  .not-ready {
+    padding: 14px 16px;
+    border: 1.5px solid var(--alert);
+    border-radius: var(--radius);
+  }
+
+  .not-ready strong {
+    color: var(--alert);
+  }
+
+  mark {
+    padding: 0.1em 0.2em;
+    margin-inline: -0.1em;
+    background: var(--marker);
+    color: var(--on-marker);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+    font-weight: 650;
+    line-height: 1.3;
+    text-align: center;
+    transition: background-color 0.12s;
+  }
+
+  .button:hover {
+    background: var(--band);
+  }
+
+  .button.is-main {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .button.is-main:hover {
+    background: color-mix(in srgb, var(--ink) 84%, var(--paper));
+  }
+
+  .button.is-stop {
+    border-color: var(--alert);
+    background: var(--alert);
+    color: var(--on-alert);
+  }
+
+  .button.is-stop:hover {
+    background: color-mix(in srgb, var(--alert) 84%, var(--ink));
+  }
+
+  .button.is-wide {
+    width: 100%;
+    min-height: 52px;
+    font-size: var(--lead);
+  }
+
+  .button[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---- The form ---- */
+
+  .setup {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  .setup h1,
+  .stub-title {
+    font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.375rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .field {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .field h2,
+  .heading {
+    font-size: var(--lead);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  textarea,
+  input[type='text'],
+  input[type='search'] {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  textarea {
+    display: block;
+    field-sizing: content;
+    min-height: 5.4em;
+    max-height: 40vh;
+    resize: vertical;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--alert);
+  }
+
+  .files {
+    width: 100%;
+  }
+
+  .files li {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+
+  .files li:nth-child(odd) {
+    background: var(--band);
+  }
+
+  .files li > span {
+    display: grid;
+    min-width: 0;
+  }
+
+  .files strong {
+    overflow-wrap: anywhere;
+  }
+
+  .picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+  }
+
+  .picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .picker input:focus-visible + label {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .cloud {
+    width: 100%;
+    font-size: var(--small);
+  }
+
+  .cloud summary {
+    width: fit-content;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .cloud label {
+    display: block;
+    margin: 8px 0 6px;
+  }
+
+  .joined {
+    display: flex;
+    gap: 8px;
+    font-size: var(--body);
+  }
+
+  .suggestions li {
+    line-height: 1.35;
+  }
+
+  /* ---- The questions so far ---- */
+
+  .thread {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+
+  .thread h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .turns {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+
+  .turns button {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+
+  .turns li:nth-child(odd) button {
+    background: var(--band);
+  }
+
+  .turns button > span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow-wrap: anywhere;
+  }
+
+  .turns button:hover span:first-child {
+    text-decoration: underline;
+  }
+
+  .turns [aria-current] span:first-child {
+    font-weight: 700;
+  }
+
+  /* ---- Rows of data ---- */
+
+  .table-scroll {
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-wrap: normal;
+    scrollbar-color: var(--holes) transparent;
+  }
+
+  .table-scroll:focus-visible {
+    outline-offset: -3px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--small);
+  }
+
+  th,
+  td {
+    max-width: 34ch;
+    padding: 0 12px;
+    text-align: left;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: var(--gutter);
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: var(--gutter);
+  }
+
+  .number {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .is-short {
+    white-space: nowrap;
+  }
+
+  .is-long {
+    min-width: 18ch;
+    overflow-wrap: anywhere;
+  }
+
+  tbody tr {
+    height: var(--row);
+  }
+
+  tbody tr:nth-child(odd) {
+    background: var(--band);
+  }
+
+  .rows {
+    white-space: nowrap;
+  }
+
+  .rows td {
+    overflow: hidden;
+    font-family: var(--mono);
+    text-overflow: ellipsis;
+  }
+
+  .rows th {
+    padding-block: 8px;
+    vertical-align: bottom;
+  }
+
+  .rows th > span {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .rows .marked {
+    background: var(--marker);
+    color: var(--on-marker);
+  }
+
+  .rows tbody tr:nth-child(odd) .marked {
+    background: var(--marker-band);
+  }
+
+  .marked .blank {
+    color: inherit;
+  }
+
+  .rows th.marked > span {
+    color: inherit;
+  }
+
+  .rows th button {
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font-size: var(--body);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--holes);
+    text-underline-offset: 0.2em;
+  }
+
+  .rows th button:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  .blank {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .data th {
+    border-bottom: 1.5px solid var(--ink);
+    vertical-align: bottom;
+  }
+
+  .data th button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    text-align: inherit;
+  }
+
+  .data th svg {
+    flex: none;
+    fill: currentcolor;
+  }
+
+  .data td {
+    padding-block: 5px;
+  }
+
+  .printout {
+    display: grid;
+    gap: 12px;
+  }
+
+  .printout h2 {
+    font-size: var(--figure);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  /* The one piece of motion: a file is printed as it is added, row by row. */
+  @media (prefers-reduced-motion: no-preference) {
+    .printout .rows tbody td {
+      animation: print-row 0.1s steps(6) both;
+      animation-delay: calc(var(--row-number, 0) * 35ms);
+    }
+  }
+
+  @keyframes print-row {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* ---- The example on an empty page ---- */
+
+  .sample {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  .sample > .table-scroll {
+    width: calc(100% + var(--gutter) * 2);
+    margin-bottom: 14px;
+  }
+
+  .sample h2 {
+    font-size: var(--headline);
+    letter-spacing: -0.022em;
+    line-height: 1.06;
+  }
+
+  .sample .chart {
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .question {
+    max-width: 60ch;
+    font-size: var(--lead);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .lead {
+    max-width: 62ch;
+    font-size: var(--lead);
+    line-height: 1.5;
+  }
+
+  /* ---- The answer ---- */
+
+  .report {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1120px;
+  }
+
+  .report-head {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  .report-head h1 {
+    max-width: 20ch;
+    scroll-margin-top: 38px;
+    overflow-wrap: anywhere;
+  }
+
+  .report-head h1.is-long {
+    max-width: 60ch;
+    font-size: var(--title);
+    letter-spacing: -0.008em;
+    line-height: 1.35;
+  }
+
+  .report-head .markdown {
+    justify-self: stretch;
+    max-width: 62ch;
+    font-size: var(--lead);
+  }
+
+  .downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .downloads p:empty {
+    display: none;
+  }
+
+  /* The field is far above the answer on a phone, and beside it on a wide screen. */
+  .to-follow-up {
+    margin-top: 40px;
+  }
+
+  @media (min-width: 1000px) {
+    .to-follow-up {
+      display: none;
+    }
+  }
+
+  .progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .clock {
+    margin-left: auto;
+    font-size: var(--title);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: calc(var(--gutter) - 14px);
+    overflow-x: auto;
+    border-bottom: 1.5px solid var(--ink);
+    scrollbar-width: none;
+  }
+
+  .tabs button {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: none;
+    white-space: nowrap;
+  }
+
+  .tabs button:hover:not([aria-selected='true']) {
+    background: var(--band);
+  }
+
+  .tabs button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .tabs [aria-selected='true'] {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 650;
+  }
+
+  .count {
+    margin-left: 7px;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [role='tabpanel'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .sheet > [role='tabpanel'] {
+    margin-top: 24px;
+  }
+
+  [role='tabpanel'] > .button,
+  [role='tabpanel'] .link {
+    justify-self: start;
+  }
+
+  .report section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .figures {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .figures li {
+    display: grid;
+    gap: 8px 28px;
+    padding: 16px var(--gutter);
+  }
+
+  .figures li:nth-child(odd) {
+    background: var(--band);
+  }
+
+  @media (min-width: 640px) {
+    .figures li {
+      grid-template-columns: minmax(150px, 13rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .figure {
+    container-type: inline-size;
+  }
+
+  /* A long amount gets smaller, so that it stays in one piece. */
+  .figure strong {
+    display: block;
+    font-size: clamp(var(--lead), 100cqw / (0.6 * var(--digits)), var(--figure));
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .figure span {
+    color: var(--muted);
+    font-size: var(--small);
+  }
+
+  .figures h3 {
+    margin-bottom: 2px;
+  }
+
+  .figures .markdown {
+    max-width: 62ch;
+  }
+
+  .next-steps {
+    display: grid;
+    gap: 10px;
+    max-width: 66ch;
+  }
+
+  .next-steps li {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .next-steps li::before {
+    content: '';
+    position: absolute;
+    top: 0.52em;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--ink);
+  }
+
+  .search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+  }
+
+  .search input {
+    width: min(100%, 320px);
+  }
+
+  /* ---- Charts ---- */
+
+  .chart {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .chart figcaption p {
+    max-width: 62ch;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+
+  .chart > img {
+    width: 100%;
+    max-width: 860px;
+    height: auto;
+  }
+
+  .chart-actions {
+    display: flex;
+    gap: 20px;
+    font-size: var(--small);
+  }
+
+  .drawn {
+    position: relative;
+    min-height: 120px;
+  }
+
+  .plot {
+    overflow: visible;
+    font-size: 0.9375rem;
+  }
+
+  .plot text {
+    fill: var(--ink);
+  }
+
+  .plot .axis {
+    fill: var(--muted);
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plot .value {
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .plot .band {
+    fill: var(--band);
+  }
+
+  .plot .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .plot .baseline {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .plot .crosshair {
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+
+  .plot .line {
+    fill: none;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .plot .dot {
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+
+  .plot .outline {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-bottom: 8px;
+    font-size: var(--small);
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 7px;
+    vertical-align: -1px;
+  }
+
+  .tooltip {
+    position: absolute;
+    z-index: 2;
+    width: max-content;
+    max-width: min(300px, 80%);
+    padding: 8px 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+    font-size: var(--small);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+
+  .tooltip p {
+    font-weight: 700;
+  }
+
+  .tooltip dl > div {
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+  }
+
+  .tooltip dd {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  .dialog {
+    width: min(1180px, 100vw - 32px);
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: inherit;
+  }
+
+  .dialog::backdrop {
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+
+  .dialog-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .dialog header {
+    display: flex;
+    gap: 20px;
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  /* ---- What happened ---- */
+
+  .steps {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    padding: 7px var(--gutter);
+  }
+
+  .steps li:nth-child(odd) {
+    background: var(--band);
+  }
+
+  .steps .time {
+    color: var(--muted);
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.7;
+  }
+
+  .steps summary {
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .steps summary strong {
+    font-weight: 650;
+  }
+
+  .steps .subject {
+    margin-left: 10px;
+    color: var(--muted);
+  }
+
+  .steps h4 {
+    margin: 10px 0 4px;
+    font-size: var(--small);
+  }
+
+  .steps pre {
+    max-height: 340px;
+    padding: 10px 12px;
+    overflow: auto;
+    background: var(--paper);
+    line-height: 1.5;
+    tab-size: 4;
+  }
+
+  .steps .markdown {
+    max-width: 72ch;
+  }
+
+  /* The print head, waiting for the next character. */
+  .cursor {
+    display: block;
+    width: 0.62em;
+    height: 1.1em;
+    margin-top: 0.2em;
+    background: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor {
+      animation: blink 1s steps(2, jump-none) infinite;
+    }
+  }
+
+  @keyframes blink {
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* ---- What the AI wrote ---- */
+
+  .markdown > * + * {
+    margin-top: 0.6em;
+  }
+
+  .markdown ul,
+  .markdown ol {
+    padding-left: 1.2em;
+    list-style: revert;
+  }
+
+  .markdown :is(h1, h2, h3, h4) {
+    font-size: var(--body);
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .markdown pre {
+    overflow-x: auto;
+  }
+
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@layer print {
+  .print {
+    --gutter: 8px;
+    display: none;
+  }
+
+  .print.is-preview {
+    display: block;
+    max-width: 780px;
+    padding: 40px clamp(16px, 5vw, 50px);
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  /*
+   * Everything on paper is stacked with margins. In a grid, Chrome leaves headings behind at the end of a page,
+   * and puts the next part on top of a table that runs over it.
+   */
+  .print :is(section, .chart) {
+    display: block;
+  }
+
+  .print > * + * {
+    margin-top: 18px;
+  }
+
+  .print > header + * {
+    margin-top: 32px;
+  }
+
+  .print :is(section, .chart) > * + * {
+    margin-top: 10px;
+  }
+
+  .print > header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .print > header p {
+    min-width: 0;
+  }
+
+  .print-title {
+    font-size: var(--figure);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .print .figures {
+    margin-inline: 0;
+  }
+
+  @media (min-width: 640px) {
+    .print > header {
+      flex-wrap: nowrap;
+    }
+
+    .print > header > :first-child {
+      flex-shrink: 0;
+      max-width: 50%;
+    }
+
+    .print > header p {
+      text-align: right;
+    }
+
+    .print .figures li {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+
+  /* fitTable in src/lib/paper.ts counts on these sizes. */
+  .print table {
+    display: table;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  .print :is(th, td) {
+    max-width: none;
+    padding-inline: 8px;
+  }
+
+  .print .is-small {
+    font-size: 9.5px;
+  }
+
+  .print .is-small :is(th, td) {
+    padding-inline: 5px;
+  }
+
+  .paper-table {
+    overflow-x: auto;
+  }
+
+  .paper-table table {
+    min-width: 600px;
+  }
+
+  .print .markdown pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .print .plot {
+    width: 100%;
+    height: auto;
+  }
+
+  @media print {
+    @page {
+      margin: 16mm;
+    }
+
+    body {
+      font-size: 10.5pt;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .paper {
+      display: block;
+      min-height: 0;
+      padding: 0;
+      background: none;
+    }
+
+    .stub,
+    .sheet::before,
+    .sheet :is(.button, .chart-actions),
+    .report > :not(.print),
+    .printout + *,
+    .drop-here {
+      display: none;
+    }
+
+    .report {
+      display: block;
+    }
+
+    .sheet {
+      padding: 0;
+      background: none;
+    }
+
+    .print,
+    .print.is-preview {
+      display: block;
+      max-width: none;
+      padding: 0;
+      border: 0;
+    }
+
+    .print .chart,
+    .print .figures li,
+    .print tr,
+    .print section:not(:has(tbody tr:nth-child(13))) {
+      break-inside: avoid;
+    }
+
+    /* One or two rows are not left alone on a page. */
+    .print :is(h2, h3, figcaption, .legend, tbody tr:first-child, tbody tr:nth-last-child(2)) {
+      break-after: avoid;
+    }
+
+    .print thead {
+      display: table-header-group;
+    }
+
+    .paper-table {
+      overflow: visible;
+    }
+
+    .paper-table table {
+      min-width: 0;
+    }
+
+    /* A tall chart gets smaller instead of going on to the next page. */
+    .print .plot {
+      max-height: 220mm;
+    }
+  }
+}

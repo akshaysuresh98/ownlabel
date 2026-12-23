@@ -1,0 +1,461 @@
+{
+ "dataset_name": "bakery-sales",
+ "question": "Which branch is growing fastest, and what is behind it?",
+ "title": "Harbour is pulling ahead",
+ "executive_summary": "Harbour is growing fastest. Its revenue rose 19% between the first and last four weeks, and pastry sales account for 97% of that. Over the same weeks Station slipped 11%, because it sold less coffee.",
+ "insights": [
+  {
+   "title": "Harbour grew, and kept growing",
+   "detail": "Revenue went from $23,662 in the first four weeks to $28,251 in the last four.",
+   "metric": "Harbour revenue",
+   "value": "+19%"
+  },
+  {
+   "title": "Pastry did the work",
+   "detail": "Harbour earned $4,457 more from pastry in the last four weeks than in the first four. Its other products barely moved.",
+   "metric": "Harbour pastry",
+   "value": "+$4,457"
+  },
+  {
+   "title": "Station is losing coffee customers",
+   "detail": "Coffee is Station's largest line, and it brought in $2,849 less over the same period.",
+   "metric": "Station coffee",
+   "value": "-20%"
+  },
+  {
+   "title": "Old Town throws away the most bread",
+   "detail": "16% of its bread is never sold. The next highest line wastes 8%.",
+   "metric": "Old Town bread wasted",
+   "value": "16%"
+  }
+ ],
+ "charts": [
+  {
+   "title": "Weekly revenue by branch",
+   "file": "charts/weekly_revenue_by_branch.png",
+   "caption": "",
+   "type": "line",
+   "data": {
+    "type": "line",
+    "title": "Weekly revenue by branch",
+    "x": "week",
+    "y": [
+     "Harbour",
+     "Old Town",
+     "Station"
+    ],
+    "xlabel": "",
+    "ylabel": "Revenue ($)",
+    "columns": [
+     "week",
+     "Harbour",
+     "Old Town",
+     "Station"
+    ],
+    "rows": [
+     [
+      "06 Jan",
+      5868,
+      5458,
+      6063
+     ],
+     [
+      "13 Jan",
+      5947,
+      5339,
+      5934
+     ],
+     [
+      "20 Jan",
+      5740,
+      5528,
+      6222
+     ],
+     [
+      "27 Jan",
+      6106,
+      5466,
+      5995
+     ],
+     [
+      "03 Feb",
+      6329,
+      5307,
+      5970
+     ],
+     [
+      "10 Feb",
+      6614,
+      5436,
+      5917
+     ],
+     [
+      "17 Feb",
+      6788,
+      5378,
+      5788
+     ],
+     [
+      "24 Feb",
+      6984,
+      5346,
+      5273
+     ],
+     [
+      "03 Mar",
+      6999,
+      5353,
+      5337
+     ],
+     [
+      "10 Mar",
+      7002,
+      5362,
+      5373
+     ],
+     [
+      "17 Mar",
+      7177,
+      5339,
+      5439
+     ],
+     [
+      "24 Mar",
+      7073,
+      5582,
+      5312
+     ]
+    ]
+   },
+   "image": "/example/weekly_revenue_by_branch.png"
+  },
+  {
+   "title": "What changed between the first and last four weeks",
+   "file": "charts/change_by_line.png",
+   "caption": "",
+   "type": "barh",
+   "data": {
+    "type": "barh",
+    "title": "What changed between the first and last four weeks",
+    "x": "line",
+    "y": [
+     "change"
+    ],
+    "xlabel": "Change in revenue ($)",
+    "ylabel": "",
+    "columns": [
+     "line",
+     "change"
+    ],
+    "rows": [
+     [
+      "Harbour, pastry",
+      4457.0
+     ],
+     [
+      "Harbour, bread",
+      164.0
+     ],
+     [
+      "Old Town, bread",
+      113.0
+     ],
+     [
+      "Station, pastry",
+      83.0
+     ],
+     [
+      "Station, bread",
+      13.0
+     ],
+     [
+      "Harbour, coffee",
+      -31.0
+     ],
+     [
+      "Old Town, pastry",
+      -36.0
+     ],
+     [
+      "Old Town, coffee",
+      -232.0
+     ],
+     [
+      "Station, coffee",
+      -2849.0
+     ]
+    ]
+   },
+   "image": "/example/change_by_line.png"
+  },
+  {
+   "title": "Share of baking thrown away (%)",
+   "file": "charts/waste_share_percent.png",
+   "caption": "",
+   "type": "heatmap",
+   "data": {
+    "type": "heatmap",
+    "title": "Share of baking thrown away (%)",
+    "x": "branch",
+    "y": [
+     "Bread",
+     "Pastry"
+    ],
+    "xlabel": "",
+    "ylabel": "",
+    "columns": [
+     "branch",
+     "Bread",
+     "Pastry"
+    ],
+    "rows": [
+     [
+      "Harbour",
+      8.2,
+      5.6
+     ],
+     [
+      "Old Town",
+      16.0,
+      5.8
+     ],
+     [
+      "Station",
+      8.5,
+      5.5
+     ]
+    ]
+   },
+   "image": "/example/waste_share_percent.png"
+  }
+ ],
+ "tables": [
+  {
+   "title": "Change by branch",
+   "columns": [
+    "branch",
+    "first_4_weeks",
+    "last_4_weeks",
+    "change",
+    "change_pct"
+   ],
+   "rows": [
+    [
+     "Harbour",
+     23662.0,
+     28251.0,
+     4590.0,
+     19.4
+    ],
+    [
+     "Old Town",
+     21792.0,
+     21636.0,
+     -155.0,
+     -0.7
+    ],
+    [
+     "Station",
+     24214.0,
+     21461.0,
+     -2754.0,
+     -11.4
+    ]
+   ],
+   "caption": ""
+  },
+  {
+   "title": "Change by line",
+   "columns": [
+    "line",
+    "first_4_weeks",
+    "last_4_weeks",
+    "change",
+    "change_pct"
+   ],
+   "rows": [
+    [
+     "Harbour, pastry",
+     6570.0,
+     11027.0,
+     4457.0,
+     67.8
+    ],
+    [
+     "Harbour, bread",
+     8018.0,
+     8182.0,
+     164.0,
+     2.0
+    ],
+    [
+     "Old Town, bread",
+     9122.0,
+     9236.0,
+     113.0,
+     1.2
+    ],
+    [
+     "Station, pastry",
+     5753.0,
+     5836.0,
+     83.0,
+     1.4
+    ],
+    [
+     "Station, bread",
+     4158.0,
+     4171.0,
+     13.0,
+     0.3
+    ],
+    [
+     "Harbour, coffee",
+     9074.0,
+     9043.0,
+     -31.0,
+     -0.3
+    ],
+    [
+     "Old Town, pastry",
+     5130.0,
+     5094.0,
+     -36.0,
+     -0.7
+    ],
+    [
+     "Old Town, coffee",
+     7539.0,
+     7307.0,
+     -232.0,
+     -3.1
+    ],
+    [
+     "Station, coffee",
+     14303.0,
+     11454.0,
+     -2849.0,
+     -19.9
+    ]
+   ],
+   "caption": ""
+  },
+  {
+   "title": "Waste share percent",
+   "columns": [
+    "branch",
+    "Bread",
+    "Pastry"
+   ],
+   "rows": [
+    [
+     "Harbour",
+     8.2,
+     5.6
+    ],
+    [
+     "Old Town",
+     16.0,
+     5.8
+    ],
+    [
+     "Station",
+     8.5,
+     5.5
+    ]
+   ],
+   "caption": ""
+  },
+  {
+   "title": "Weekly revenue by branch",
+   "columns": [
+    "week",
+    "Harbour",
+    "Old Town",
+    "Station"
+   ],
+   "rows": [
+    [
+     "06 Jan",
+     5868,
+     5458,
+     6063
+    ],
+    [
+     "13 Jan",
+     5947,
+     5339,
+     5934
+    ],
+    [
+     "20 Jan",
+     5740,
+     5528,
+     6222
+    ],
+    [
+     "27 Jan",
+     6106,
+     5466,
+     5995
+    ],
+    [
+     "03 Feb",
+     6329,
+     5307,
+     5970
+    ],
+    [
+     "10 Feb",
+     6614,
+     5436,
+     5917
+    ],
+    [
+     "17 Feb",
+     6788,
+     5378,
+     5788
+    ],
+    [
+     "24 Feb",
+     6984,
+     5346,
+     5273
+    ],
+    [
+     "03 Mar",
+     6999,
+     5353,
+     5337
+    ],
+    [
+     "10 Mar",
+     7002,
+     5362,
+     5373
+    ],
+    [
+     "17 Mar",
+     7177,
+     5339,
+     5439
+    ],
+    [
+     "24 Mar",
+     7073,
+     5582,
+     5312
+    ]
+   ],
+   "caption": ""
+  }
+ ],
+ "methodology": "Profiled 756 rows across 6 columns, then aggregated with Pandas.",
+ "recommendations": [
+  "Find out what changed with pastry at Harbour, and try it at one other branch.",
+  "Look at Station on weekday mornings. A fall in coffee alone suggests that people have found somewhere else to buy it.",
+  "Bake less bread at Old Town for two weeks and watch whether sales hold."
+ ],
+ "generated_at": "2025-03-31"
+}

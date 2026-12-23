@@ -1,0 +1,10 @@
+node_modules
+dist
+# Pictures and files of the analyses, kept for a day
+output
+# Python packages, downloaded once
+.python
+.env
+.env.local
+*.log
+.DS_Store

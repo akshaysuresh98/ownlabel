@@ -1,0 +1,757 @@
+date,branch,product,sold,revenue,wasted
+2025-01-06,Harbour,Bread,61,256.20,6
+2025-01-06,Harbour,Pastry,63,226.80,4
+2025-01-06,Harbour,Coffee,90,279.00,
+2025-01-06,Station,Bread,41,172.20,3
+2025-01-06,Station,Pastry,69,248.40,3
+2025-01-06,Station,Coffee,190,589.00,
+2025-01-06,Old Town,Bread,80,336.00,19
+2025-01-06,Old Town,Pastry,45,162.00,4
+2025-01-06,Old Town,Coffee,84,260.40,
+2025-01-07,Harbour,Bread,61,256.20,6
+2025-01-07,Harbour,Pastry,58,208.80,3
+2025-01-07,Harbour,Coffee,105,325.50,
+2025-01-07,Station,Bread,41,172.20,2
+2025-01-07,Station,Pastry,62,223.20,4
+2025-01-07,Station,Coffee,216,669.60,
+2025-01-07,Old Town,Bread,75,315.00,12
+2025-01-07,Old Town,Pastry,43,154.80,3
+2025-01-07,Old Town,Coffee,89,275.90,
+2025-01-08,Harbour,Bread,66,277.20,4
+2025-01-08,Harbour,Pastry,57,205.20,4
+2025-01-08,Harbour,Coffee,88,272.80,
+2025-01-08,Station,Bread,43,180.60,2
+2025-01-08,Station,Pastry,63,226.80,4
+2025-01-08,Station,Coffee,183,567.30,
+2025-01-08,Old Town,Bread,70,294.00,16
+2025-01-08,Old Town,Pastry,49,176.40,3
+2025-01-08,Old Town,Coffee,82,254.20,
+2025-01-09,Harbour,Bread,60,252.00,7
+2025-01-09,Harbour,Pastry,54,194.40,2
+2025-01-09,Harbour,Coffee,90,279.00,
+2025-01-09,Station,Bread,44,184.80,5
+2025-01-09,Station,Pastry,63,226.80,4
+2025-01-09,Station,Coffee,173,536.30,
+2025-01-09,Old Town,Bread,71,298.20,14
+2025-01-09,Old Town,Pastry,50,180.00,3
+2025-01-09,Old Town,Coffee,80,248.00,
+2025-01-10,Harbour,Bread,60,252.00,4
+2025-01-10,Harbour,Pastry,58,208.80,3
+2025-01-10,Harbour,Coffee,97,300.70,
+2025-01-10,Station,Bread,44,184.80,3
+2025-01-10,Station,Pastry,63,226.80,2
+2025-01-10,Station,Coffee,179,554.90,
+2025-01-10,Old Town,Bread,74,310.80,18
+2025-01-10,Old Town,Pastry,51,183.60,3
+2025-01-10,Old Town,Coffee,79,244.90,
+2025-01-11,Harbour,Bread,93,390.60,11
+2025-01-11,Harbour,Pastry,82,295.20,6
+2025-01-11,Harbour,Coffee,127,393.70,
+2025-01-11,Station,Bread,24,100.80,3
+2025-01-11,Station,Pastry,39,140.40,3
+2025-01-11,Station,Coffee,100,310.00,
+2025-01-11,Old Town,Bread,85,357.00,14
+2025-01-11,Old Town,Pastry,61,219.60,3
+2025-01-11,Old Town,Coffee,95,294.50,
+2025-01-12,Harbour,Bread,80,336.00,10
+2025-01-12,Harbour,Pastry,76,273.60,6
+2025-01-12,Harbour,Coffee,124,384.40,
+2025-01-12,Station,Bread,24,100.80,2
+2025-01-12,Station,Pastry,32,115.20,2
+2025-01-12,Station,Coffee,107,331.70,
+2025-01-12,Old Town,Bread,94,394.80,17
+2025-01-12,Old Town,Pastry,53,190.80,4
+2025-01-12,Old Town,Coffee,99,306.90,
+2025-01-13,Harbour,Bread,65,273.00,8
+2025-01-13,Harbour,Pastry,53,190.80,3
+2025-01-13,Harbour,Coffee,101,313.10,
+2025-01-13,Station,Bread,34,142.80,3
+2025-01-13,Station,Pastry,61,219.60,5
+2025-01-13,Station,Coffee,192,595.20,
+2025-01-13,Old Town,Bread,73,306.60,12
+2025-01-13,Old Town,Pastry,42,151.20,2
+2025-01-13,Old Town,Coffee,85,263.50,
+2025-01-14,Harbour,Bread,60,252.00,4
+2025-01-14,Harbour,Pastry,60,216.00,2
+2025-01-14,Harbour,Coffee,97,300.70,
+2025-01-14,Station,Bread,42,176.40,3
+2025-01-14,Station,Pastry,67,241.20,3
+2025-01-14,Station,Coffee,185,573.50,
+2025-01-14,Old Town,Bread,69,289.80,16
+2025-01-14,Old Town,Pastry,52,187.20,2
+2025-01-14,Old Town,Coffee,90,279.00,
+2025-01-15,Harbour,Bread,53,222.60,5
+2025-01-15,Harbour,Pastry,58,208.80,3
+2025-01-15,Harbour,Coffee,110,341.00,
+2025-01-15,Station,Bread,42,176.40,3
+2025-01-15,Station,Pastry,72,259.20,5
+2025-01-15,Station,Coffee,217,672.70,
+2025-01-15,Old Town,Bread,80,336.00,19
+2025-01-15,Old Town,Pastry,46,165.60,2
+2025-01-15,Old Town,Coffee,85,263.50,
+2025-01-16,Harbour,Bread,66,277.20,7
+2025-01-16,Harbour,Pastry,58,208.80,4
+2025-01-16,Harbour,Coffee,90,279.00,
+2025-01-16,Station,Bread,37,155.40,3
+2025-01-16,Station,Pastry,59,212.40,3
+2025-01-16,Station,Coffee,177,548.70,
+2025-01-16,Old Town,Bread,77,323.40,15
+2025-01-16,Old Town,Pastry,44,158.40,3
+2025-01-16,Old Town,Coffee,81,251.10,
+2025-01-17,Harbour,Bread,58,243.60,6
+2025-01-17,Harbour,Pastry,63,226.80,5
+2025-01-17,Harbour,Coffee,97,300.70,
+2025-01-17,Station,Bread,39,163.80,5
+2025-01-17,Station,Pastry,61,219.60,3
+2025-01-17,Station,Coffee,171,530.10,
+2025-01-17,Old Town,Bread,66,277.20,10
+2025-01-17,Old Town,Pastry,47,169.20,3
+2025-01-17,Old Town,Coffee,73,226.30,
+2025-01-18,Harbour,Bread,91,382.20,11
+2025-01-18,Harbour,Pastry,77,277.20,4
+2025-01-18,Harbour,Coffee,121,375.10,
+2025-01-18,Station,Bread,23,96.60,1
+2025-01-18,Station,Pastry,33,118.80,2
+2025-01-18,Station,Coffee,94,291.40,
+2025-01-18,Old Town,Bread,81,340.20,19
+2025-01-18,Old Town,Pastry,56,201.60,4
+2025-01-18,Old Town,Coffee,103,319.30,
+2025-01-19,Harbour,Bread,81,340.20,6
+2025-01-19,Harbour,Pastry,79,284.40,3
+2025-01-19,Harbour,Coffee,140,434.00,
+2025-01-19,Station,Bread,24,100.80,2
+2025-01-19,Station,Pastry,36,129.60,2
+2025-01-19,Station,Coffee,100,310.00,
+2025-01-19,Old Town,Bread,88,369.60,13
+2025-01-19,Old Town,Pastry,53,190.80,3
+2025-01-19,Old Town,Coffee,87,269.70,
+2025-01-20,Harbour,Bread,64,268.80,4
+2025-01-20,Harbour,Pastry,55,198.00,4
+2025-01-20,Harbour,Coffee,89,275.90,
+2025-01-20,Station,Bread,40,168.00,5
+2025-01-20,Station,Pastry,72,259.20,4
+2025-01-20,Station,Coffee,200,620.00,
+2025-01-20,Old Town,Bread,82,344.40,15
+2025-01-20,Old Town,Pastry,54,194.40,3
+2025-01-20,Old Town,Coffee,84,260.40,
+2025-01-21,Harbour,Bread,66,277.20,7
+2025-01-21,Harbour,Pastry,57,205.20,4
+2025-01-21,Harbour,Coffee,97,300.70,
+2025-01-21,Station,Bread,36,151.20,4
+2025-01-21,Station,Pastry,73,262.80,5
+2025-01-21,Station,Coffee,206,638.60,
+2025-01-21,Old Town,Bread,74,310.80,12
+2025-01-21,Old Town,Pastry,49,176.40,4
+2025-01-21,Old Town,Coffee,77,238.70,
+2025-01-22,Harbour,Bread,62,260.40,6
+2025-01-22,Harbour,Pastry,55,198.00,4
+2025-01-22,Harbour,Coffee,99,306.90,
+2025-01-22,Station,Bread,38,159.60,4
+2025-01-22,Station,Pastry,71,255.60,6
+2025-01-22,Station,Coffee,216,669.60,
+2025-01-22,Old Town,Bread,74,310.80,14
+2025-01-22,Old Town,Pastry,49,176.40,2
+2025-01-22,Old Town,Coffee,88,272.80,
+2025-01-23,Harbour,Bread,64,268.80,6
+2025-01-23,Harbour,Pastry,55,198.00,3
+2025-01-23,Harbour,Coffee,79,244.90,
+2025-01-23,Station,Bread,44,184.80,6
+2025-01-23,Station,Pastry,63,226.80,2
+2025-01-23,Station,Coffee,186,576.60,
+2025-01-23,Old Town,Bread,72,302.40,11
+2025-01-23,Old Town,Pastry,50,180.00,2
+2025-01-23,Old Town,Coffee,85,263.50,
+2025-01-24,Harbour,Bread,65,273.00,6
+2025-01-24,Harbour,Pastry,56,201.60,4
+2025-01-24,Harbour,Coffee,88,272.80,
+2025-01-24,Station,Bread,43,180.60,3
+2025-01-24,Station,Pastry,62,223.20,5
+2025-01-24,Station,Coffee,191,592.10,
+2025-01-24,Old Town,Bread,70,294.00,9
+2025-01-24,Old Town,Pastry,51,183.60,3
+2025-01-24,Old Town,Coffee,84,260.40,
+2025-01-25,Harbour,Bread,77,323.40,8
+2025-01-25,Harbour,Pastry,82,295.20,7
+2025-01-25,Harbour,Coffee,129,399.90,
+2025-01-25,Station,Bread,19,79.80,2
+2025-01-25,Station,Pastry,35,126.00,2
+2025-01-25,Station,Coffee,104,322.40,
+2025-01-25,Old Town,Bread,82,344.40,10
+2025-01-25,Old Town,Pastry,48,172.80,4
+2025-01-25,Old Town,Coffee,113,350.30,
+2025-01-26,Harbour,Bread,79,331.80,8
+2025-01-26,Harbour,Pastry,71,255.60,6
+2025-01-26,Harbour,Coffee,124,384.40,
+2025-01-26,Station,Bread,21,88.20,3
+2025-01-26,Station,Pastry,37,133.20,3
+2025-01-26,Station,Coffee,98,303.80,
+2025-01-26,Old Town,Bread,88,369.60,14
+2025-01-26,Old Town,Pastry,59,212.40,4
+2025-01-26,Old Town,Coffee,100,310.00,
+2025-01-27,Harbour,Bread,63,264.60,6
+2025-01-27,Harbour,Pastry,60,216.00,3
+2025-01-27,Harbour,Coffee,102,316.20,
+2025-01-27,Station,Bread,41,172.20,4
+2025-01-27,Station,Pastry,65,234.00,3
+2025-01-27,Station,Coffee,205,635.50,
+2025-01-27,Old Town,Bread,68,285.60,18
+2025-01-27,Old Town,Pastry,52,187.20,3
+2025-01-27,Old Town,Coffee,75,232.50,
+2025-01-28,Harbour,Bread,69,289.80,7
+2025-01-28,Harbour,Pastry,65,234.00,5
+2025-01-28,Harbour,Coffee,83,257.30,
+2025-01-28,Station,Bread,43,180.60,5
+2025-01-28,Station,Pastry,62,223.20,4
+2025-01-28,Station,Coffee,169,523.90,
+2025-01-28,Old Town,Bread,71,298.20,11
+2025-01-28,Old Town,Pastry,46,165.60,4
+2025-01-28,Old Town,Coffee,87,269.70,
+2025-01-29,Harbour,Bread,67,281.40,6
+2025-01-29,Harbour,Pastry,66,237.60,3
+2025-01-29,Harbour,Coffee,99,306.90,
+2025-01-29,Station,Bread,38,159.60,3
+2025-01-29,Station,Pastry,68,244.80,3
+2025-01-29,Station,Coffee,191,592.10,
+2025-01-29,Old Town,Bread,81,340.20,15
+2025-01-29,Old Town,Pastry,51,183.60,2
+2025-01-29,Old Town,Coffee,90,279.00,
+2025-01-30,Harbour,Bread,67,281.40,5
+2025-01-30,Harbour,Pastry,66,237.60,4
+2025-01-30,Harbour,Coffee,105,325.50,
+2025-01-30,Station,Bread,42,176.40,2
+2025-01-30,Station,Pastry,69,248.40,4
+2025-01-30,Station,Coffee,184,570.40,
+2025-01-30,Old Town,Bread,71,298.20,10
+2025-01-30,Old Town,Pastry,51,183.60,3
+2025-01-30,Old Town,Coffee,77,238.70,
+2025-01-31,Harbour,Bread,60,252.00,4
+2025-01-31,Harbour,Pastry,68,244.80,3
+2025-01-31,Harbour,Coffee,96,297.60,
+2025-01-31,Station,Bread,39,163.80,5
+2025-01-31,Station,Pastry,67,241.20,3
+2025-01-31,Station,Coffee,193,598.30,
+2025-01-31,Old Town,Bread,84,352.80,21
+2025-01-31,Old Town,Pastry,46,165.60,4
+2025-01-31,Old Town,Coffee,87,269.70,
+2025-02-01,Harbour,Bread,80,336.00,7
+2025-02-01,Harbour,Pastry,84,302.40,7
+2025-02-01,Harbour,Coffee,132,409.20,
+2025-02-01,Station,Bread,20,84.00,3
+2025-02-01,Station,Pastry,37,133.20,2
+2025-02-01,Station,Coffee,89,275.90,
+2025-02-01,Old Town,Bread,82,344.40,12
+2025-02-01,Old Town,Pastry,60,216.00,5
+2025-02-01,Old Town,Coffee,82,254.20,
+2025-02-02,Harbour,Bread,71,298.20,6
+2025-02-02,Harbour,Pastry,89,320.40,4
+2025-02-02,Harbour,Coffee,128,396.80,
+2025-02-02,Station,Bread,24,100.80,2
+2025-02-02,Station,Pastry,37,133.20,1
+2025-02-02,Station,Coffee,98,303.80,
+2025-02-02,Old Town,Bread,90,378.00,17
+2025-02-02,Old Town,Pastry,67,241.20,5
+2025-02-02,Old Town,Coffee,91,282.10,
+2025-02-03,Harbour,Bread,58,243.60,7
+2025-02-03,Harbour,Pastry,65,234.00,3
+2025-02-03,Harbour,Coffee,101,313.10,
+2025-02-03,Station,Bread,40,168.00,5
+2025-02-03,Station,Pastry,72,259.20,6
+2025-02-03,Station,Coffee,185,573.50,
+2025-02-03,Old Town,Bread,76,319.20,14
+2025-02-03,Old Town,Pastry,42,151.20,3
+2025-02-03,Old Town,Coffee,78,241.80,
+2025-02-04,Harbour,Bread,69,289.80,8
+2025-02-04,Harbour,Pastry,73,262.80,5
+2025-02-04,Harbour,Coffee,95,294.50,
+2025-02-04,Station,Bread,42,176.40,3
+2025-02-04,Station,Pastry,71,255.60,3
+2025-02-04,Station,Coffee,192,595.20,
+2025-02-04,Old Town,Bread,75,315.00,15
+2025-02-04,Old Town,Pastry,47,169.20,2
+2025-02-04,Old Town,Coffee,85,263.50,
+2025-02-05,Harbour,Bread,60,252.00,5
+2025-02-05,Harbour,Pastry,73,262.80,4
+2025-02-05,Harbour,Coffee,110,341.00,
+2025-02-05,Station,Bread,40,168.00,4
+2025-02-05,Station,Pastry,65,234.00,3
+2025-02-05,Station,Coffee,175,542.50,
+2025-02-05,Old Town,Bread,73,306.60,18
+2025-02-05,Old Town,Pastry,45,162.00,2
+2025-02-05,Old Town,Coffee,80,248.00,
+2025-02-06,Harbour,Bread,58,243.60,6
+2025-02-06,Harbour,Pastry,68,244.80,4
+2025-02-06,Harbour,Coffee,109,337.90,
+2025-02-06,Station,Bread,40,168.00,4
+2025-02-06,Station,Pastry,57,205.20,3
+2025-02-06,Station,Coffee,173,536.30,
+2025-02-06,Old Town,Bread,72,302.40,15
+2025-02-06,Old Town,Pastry,54,194.40,4
+2025-02-06,Old Town,Coffee,83,257.30,
+2025-02-07,Harbour,Bread,60,252.00,6
+2025-02-07,Harbour,Pastry,74,266.40,4
+2025-02-07,Harbour,Coffee,105,325.50,
+2025-02-07,Station,Bread,40,168.00,4
+2025-02-07,Station,Pastry,66,237.60,4
+2025-02-07,Station,Coffee,193,598.30,
+2025-02-07,Old Town,Bread,82,344.40,10
+2025-02-07,Old Town,Pastry,47,169.20,3
+2025-02-07,Old Town,Coffee,73,226.30,
+2025-02-08,Harbour,Bread,88,369.60,9
+2025-02-08,Harbour,Pastry,95,342.00,7
+2025-02-08,Harbour,Coffee,135,418.50,
+2025-02-08,Station,Bread,22,92.40,3
+2025-02-08,Station,Pastry,34,122.40,3
+2025-02-08,Station,Coffee,103,319.30,
+2025-02-08,Old Town,Bread,86,361.20,20
+2025-02-08,Old Town,Pastry,48,172.80,2
+2025-02-08,Old Town,Coffee,97,300.70,
+2025-02-09,Harbour,Bread,80,336.00,7
+2025-02-09,Harbour,Pastry,97,349.20,5
+2025-02-09,Harbour,Coffee,113,350.30,
+2025-02-09,Station,Bread,23,96.60,2
+2025-02-09,Station,Pastry,38,136.80,2
+2025-02-09,Station,Coffee,102,316.20,
+2025-02-09,Old Town,Bread,80,336.00,20
+2025-02-09,Old Town,Pastry,52,187.20,3
+2025-02-09,Old Town,Coffee,90,279.00,
+2025-02-10,Harbour,Bread,55,231.00,4
+2025-02-10,Harbour,Pastry,74,266.40,4
+2025-02-10,Harbour,Coffee,101,313.10,
+2025-02-10,Station,Bread,40,168.00,4
+2025-02-10,Station,Pastry,63,226.80,4
+2025-02-10,Station,Coffee,190,589.00,
+2025-02-10,Old Town,Bread,78,327.60,13
+2025-02-10,Old Town,Pastry,48,172.80,4
+2025-02-10,Old Town,Coffee,71,220.10,
+2025-02-11,Harbour,Bread,61,256.20,4
+2025-02-11,Harbour,Pastry,80,288.00,4
+2025-02-11,Harbour,Coffee,98,303.80,
+2025-02-11,Station,Bread,43,180.60,5
+2025-02-11,Station,Pastry,67,241.20,3
+2025-02-11,Station,Coffee,171,530.10,
+2025-02-11,Old Town,Bread,70,294.00,15
+2025-02-11,Old Town,Pastry,51,183.60,3
+2025-02-11,Old Town,Coffee,83,257.30,
+2025-02-12,Harbour,Bread,63,264.60,5
+2025-02-12,Harbour,Pastry,89,320.40,6
+2025-02-12,Harbour,Coffee,103,319.30,
+2025-02-12,Station,Bread,40,168.00,4
+2025-02-12,Station,Pastry,64,230.40,2
+2025-02-12,Station,Coffee,196,607.60,
+2025-02-12,Old Town,Bread,64,268.80,15
+2025-02-12,Old Town,Pastry,45,162.00,3
+2025-02-12,Old Town,Coffee,88,272.80,
+2025-02-13,Harbour,Bread,60,252.00,7
+2025-02-13,Harbour,Pastry,82,295.20,6
+2025-02-13,Harbour,Coffee,102,316.20,
+2025-02-13,Station,Bread,40,168.00,5
+2025-02-13,Station,Pastry,65,234.00,3
+2025-02-13,Station,Coffee,172,533.20,
+2025-02-13,Old Town,Bread,74,310.80,14
+2025-02-13,Old Town,Pastry,48,172.80,3
+2025-02-13,Old Town,Coffee,88,272.80,
+2025-02-14,Harbour,Bread,56,235.20,6
+2025-02-14,Harbour,Pastry,86,309.60,5
+2025-02-14,Harbour,Coffee,92,285.20,
+2025-02-14,Station,Bread,41,172.20,3
+2025-02-14,Station,Pastry,63,226.80,4
+2025-02-14,Station,Coffee,181,561.10,
+2025-02-14,Old Town,Bread,69,289.80,11
+2025-02-14,Old Town,Pastry,51,183.60,3
+2025-02-14,Old Town,Coffee,87,269.70,
+2025-02-15,Harbour,Bread,84,352.80,9
+2025-02-15,Harbour,Pastry,107,385.20,9
+2025-02-15,Harbour,Coffee,126,390.60,
+2025-02-15,Station,Bread,23,96.60,3
+2025-02-15,Station,Pastry,34,122.40,3
+2025-02-15,Station,Coffee,104,322.40,
+2025-02-15,Old Town,Bread,80,336.00,11
+2025-02-15,Old Town,Pastry,58,208.80,4
+2025-02-15,Old Town,Coffee,105,325.50,
+2025-02-16,Harbour,Bread,88,369.60,7
+2025-02-16,Harbour,Pastry,108,388.80,9
+2025-02-16,Harbour,Coffee,152,471.20,
+2025-02-16,Station,Bread,22,92.40,1
+2025-02-16,Station,Pastry,36,129.60,2
+2025-02-16,Station,Coffee,102,316.20,
+2025-02-16,Old Town,Bread,92,386.40,21
+2025-02-16,Old Town,Pastry,62,223.20,3
+2025-02-16,Old Town,Coffee,96,297.60,
+2025-02-17,Harbour,Bread,63,264.60,4
+2025-02-17,Harbour,Pastry,74,266.40,6
+2025-02-17,Harbour,Coffee,97,300.70,
+2025-02-17,Station,Bread,43,180.60,4
+2025-02-17,Station,Pastry,67,241.20,4
+2025-02-17,Station,Coffee,168,520.80,
+2025-02-17,Old Town,Bread,75,315.00,17
+2025-02-17,Old Town,Pastry,53,190.80,4
+2025-02-17,Old Town,Coffee,79,244.90,
+2025-02-18,Harbour,Bread,63,264.60,6
+2025-02-18,Harbour,Pastry,78,280.80,4
+2025-02-18,Harbour,Coffee,94,291.40,
+2025-02-18,Station,Bread,42,176.40,4
+2025-02-18,Station,Pastry,58,208.80,4
+2025-02-18,Station,Coffee,165,511.50,
+2025-02-18,Old Town,Bread,73,306.60,9
+2025-02-18,Old Town,Pastry,49,176.40,2
+2025-02-18,Old Town,Coffee,74,229.40,
+2025-02-19,Harbour,Bread,67,281.40,6
+2025-02-19,Harbour,Pastry,96,345.60,7
+2025-02-19,Harbour,Coffee,88,272.80,
+2025-02-19,Station,Bread,42,176.40,5
+2025-02-19,Station,Pastry,68,244.80,4
+2025-02-19,Station,Coffee,170,527.00,
+2025-02-19,Old Town,Bread,77,323.40,12
+2025-02-19,Old Town,Pastry,50,180.00,4
+2025-02-19,Old Town,Coffee,82,254.20,
+2025-02-20,Harbour,Bread,62,260.40,3
+2025-02-20,Harbour,Pastry,94,338.40,5
+2025-02-20,Harbour,Coffee,102,316.20,
+2025-02-20,Station,Bread,46,193.20,4
+2025-02-20,Station,Pastry,69,248.40,3
+2025-02-20,Station,Coffee,176,545.60,
+2025-02-20,Old Town,Bread,73,306.60,16
+2025-02-20,Old Town,Pastry,49,176.40,4
+2025-02-20,Old Town,Coffee,82,254.20,
+2025-02-21,Harbour,Bread,68,285.60,5
+2025-02-21,Harbour,Pastry,89,320.40,4
+2025-02-21,Harbour,Coffee,99,306.90,
+2025-02-21,Station,Bread,40,168.00,2
+2025-02-21,Station,Pastry,67,241.20,5
+2025-02-21,Station,Coffee,190,589.00,
+2025-02-21,Old Town,Bread,64,268.80,7
+2025-02-21,Old Town,Pastry,46,165.60,4
+2025-02-21,Old Town,Coffee,83,257.30,
+2025-02-22,Harbour,Bread,83,348.60,6
+2025-02-22,Harbour,Pastry,115,414.00,4
+2025-02-22,Harbour,Coffee,125,387.50,
+2025-02-22,Station,Bread,22,92.40,3
+2025-02-22,Station,Pastry,36,129.60,2
+2025-02-22,Station,Coffee,87,269.70,
+2025-02-22,Old Town,Bread,87,365.40,17
+2025-02-22,Old Town,Pastry,49,176.40,3
+2025-02-22,Old Town,Coffee,101,313.10,
+2025-02-23,Harbour,Bread,85,357.00,6
+2025-02-23,Harbour,Pastry,126,453.60,6
+2025-02-23,Harbour,Coffee,139,430.90,
+2025-02-23,Station,Bread,23,96.60,2
+2025-02-23,Station,Pastry,36,129.60,3
+2025-02-23,Station,Coffee,96,297.60,
+2025-02-23,Old Town,Bread,78,327.60,17
+2025-02-23,Old Town,Pastry,68,244.80,4
+2025-02-23,Old Town,Coffee,97,300.70,
+2025-02-24,Harbour,Bread,66,277.20,5
+2025-02-24,Harbour,Pastry,93,334.80,5
+2025-02-24,Harbour,Coffee,88,272.80,
+2025-02-24,Station,Bread,40,168.00,3
+2025-02-24,Station,Pastry,76,273.60,5
+2025-02-24,Station,Coffee,143,443.30,
+2025-02-24,Old Town,Bread,75,315.00,12
+2025-02-24,Old Town,Pastry,44,158.40,2
+2025-02-24,Old Town,Coffee,91,282.10,
+2025-02-25,Harbour,Bread,66,277.20,4
+2025-02-25,Harbour,Pastry,95,342.00,6
+2025-02-25,Harbour,Coffee,93,288.30,
+2025-02-25,Station,Bread,41,172.20,3
+2025-02-25,Station,Pastry,67,241.20,5
+2025-02-25,Station,Coffee,142,440.20,
+2025-02-25,Old Town,Bread,74,310.80,12
+2025-02-25,Old Town,Pastry,54,194.40,4
+2025-02-25,Old Town,Coffee,77,238.70,
+2025-02-26,Harbour,Bread,55,231.00,6
+2025-02-26,Harbour,Pastry,95,342.00,6
+2025-02-26,Harbour,Coffee,105,325.50,
+2025-02-26,Station,Bread,42,176.40,4
+2025-02-26,Station,Pastry,65,234.00,2
+2025-02-26,Station,Coffee,136,421.60,
+2025-02-26,Old Town,Bread,73,306.60,16
+2025-02-26,Old Town,Pastry,47,169.20,3
+2025-02-26,Old Town,Coffee,85,263.50,
+2025-02-27,Harbour,Bread,51,214.20,4
+2025-02-27,Harbour,Pastry,95,342.00,6
+2025-02-27,Harbour,Coffee,112,347.20,
+2025-02-27,Station,Bread,34,142.80,2
+2025-02-27,Station,Pastry,65,234.00,3
+2025-02-27,Station,Coffee,151,468.10,
+2025-02-27,Old Town,Bread,67,281.40,9
+2025-02-27,Old Town,Pastry,49,176.40,4
+2025-02-27,Old Town,Coffee,69,213.90,
+2025-02-28,Harbour,Bread,56,235.20,5
+2025-02-28,Harbour,Pastry,95,342.00,6
+2025-02-28,Harbour,Coffee,85,263.50,
+2025-02-28,Station,Bread,38,159.60,5
+2025-02-28,Station,Pastry,60,216.00,2
+2025-02-28,Station,Coffee,170,527.00,
+2025-02-28,Old Town,Bread,78,327.60,21
+2025-02-28,Old Town,Pastry,52,187.20,3
+2025-02-28,Old Town,Coffee,75,232.50,
+2025-03-01,Harbour,Bread,90,378.00,6
+2025-03-01,Harbour,Pastry,144,518.40,7
+2025-03-01,Harbour,Coffee,137,424.70,
+2025-03-01,Station,Bread,24,100.80,3
+2025-03-01,Station,Pastry,37,133.20,3
+2025-03-01,Station,Coffee,85,263.50,
+2025-03-01,Old Town,Bread,81,340.20,15
+2025-03-01,Old Town,Pastry,50,180.00,2
+2025-03-01,Old Town,Coffee,81,251.10,
+2025-03-02,Harbour,Bread,87,365.40,6
+2025-03-02,Harbour,Pastry,132,475.20,8
+2025-03-02,Harbour,Coffee,125,387.50,
+2025-03-02,Station,Bread,21,88.20,2
+2025-03-02,Station,Pastry,32,115.20,2
+2025-03-02,Station,Coffee,82,254.20,
+2025-03-02,Old Town,Bread,98,411.60,24
+2025-03-02,Old Town,Pastry,57,205.20,4
+2025-03-02,Old Town,Coffee,97,300.70,
+2025-03-03,Harbour,Bread,66,277.20,5
+2025-03-03,Harbour,Pastry,90,324.00,6
+2025-03-03,Harbour,Coffee,89,275.90,
+2025-03-03,Station,Bread,41,172.20,5
+2025-03-03,Station,Pastry,65,234.00,3
+2025-03-03,Station,Coffee,147,455.70,
+2025-03-03,Old Town,Bread,73,306.60,9
+2025-03-03,Old Town,Pastry,54,194.40,3
+2025-03-03,Old Town,Coffee,84,260.40,
+2025-03-04,Harbour,Bread,66,277.20,5
+2025-03-04,Harbour,Pastry,96,345.60,5
+2025-03-04,Harbour,Coffee,99,306.90,
+2025-03-04,Station,Bread,41,172.20,3
+2025-03-04,Station,Pastry,63,226.80,4
+2025-03-04,Station,Coffee,156,483.60,
+2025-03-04,Old Town,Bread,80,336.00,13
+2025-03-04,Old Town,Pastry,50,180.00,3
+2025-03-04,Old Town,Coffee,72,223.20,
+2025-03-05,Harbour,Bread,56,235.20,6
+2025-03-05,Harbour,Pastry,103,370.80,4
+2025-03-05,Harbour,Coffee,88,272.80,
+2025-03-05,Station,Bread,39,163.80,3
+2025-03-05,Station,Pastry,73,262.80,6
+2025-03-05,Station,Coffee,168,520.80,
+2025-03-05,Old Town,Bread,79,331.80,17
+2025-03-05,Old Town,Pastry,43,154.80,2
+2025-03-05,Old Town,Coffee,83,257.30,
+2025-03-06,Harbour,Bread,66,277.20,5
+2025-03-06,Harbour,Pastry,111,399.60,9
+2025-03-06,Harbour,Coffee,86,266.60,
+2025-03-06,Station,Bread,41,172.20,3
+2025-03-06,Station,Pastry,66,237.60,3
+2025-03-06,Station,Coffee,146,452.60,
+2025-03-06,Old Town,Bread,76,319.20,16
+2025-03-06,Old Town,Pastry,50,180.00,4
+2025-03-06,Old Town,Coffee,75,232.50,
+2025-03-07,Harbour,Bread,69,289.80,6
+2025-03-07,Harbour,Pastry,97,349.20,4
+2025-03-07,Harbour,Coffee,93,288.30,
+2025-03-07,Station,Bread,42,176.40,4
+2025-03-07,Station,Pastry,57,205.20,4
+2025-03-07,Station,Coffee,140,434.00,
+2025-03-07,Old Town,Bread,79,331.80,11
+2025-03-07,Old Town,Pastry,46,165.60,3
+2025-03-07,Old Town,Coffee,77,238.70,
+2025-03-08,Harbour,Bread,81,340.20,8
+2025-03-08,Harbour,Pastry,121,435.60,6
+2025-03-08,Harbour,Coffee,140,434.00,
+2025-03-08,Station,Bread,21,88.20,2
+2025-03-08,Station,Pastry,35,126.00,2
+2025-03-08,Station,Coffee,86,266.60,
+2025-03-08,Old Town,Bread,85,357.00,15
+2025-03-08,Old Town,Pastry,52,187.20,3
+2025-03-08,Old Town,Coffee,89,275.90,
+2025-03-09,Harbour,Bread,86,361.20,9
+2025-03-09,Harbour,Pastry,132,475.20,9
+2025-03-09,Harbour,Coffee,128,396.80,
+2025-03-09,Station,Bread,22,92.40,2
+2025-03-09,Station,Pastry,37,133.20,2
+2025-03-09,Station,Coffee,84,260.40,
+2025-03-09,Old Town,Bread,86,361.20,12
+2025-03-09,Old Town,Pastry,51,183.60,3
+2025-03-09,Old Town,Coffee,89,275.90,
+2025-03-10,Harbour,Bread,58,243.60,5
+2025-03-10,Harbour,Pastry,103,370.80,5
+2025-03-10,Harbour,Coffee,90,279.00,
+2025-03-10,Station,Bread,42,176.40,4
+2025-03-10,Station,Pastry,70,252.00,5
+2025-03-10,Station,Coffee,152,471.20,
+2025-03-10,Old Town,Bread,80,336.00,11
+2025-03-10,Old Town,Pastry,42,151.20,3
+2025-03-10,Old Town,Coffee,81,251.10,
+2025-03-11,Harbour,Bread,61,256.20,4
+2025-03-11,Harbour,Pastry,104,374.40,7
+2025-03-11,Harbour,Coffee,87,269.70,
+2025-03-11,Station,Bread,36,151.20,3
+2025-03-11,Station,Pastry,62,223.20,3
+2025-03-11,Station,Coffee,142,440.20,
+2025-03-11,Old Town,Bread,66,277.20,16
+2025-03-11,Old Town,Pastry,51,183.60,4
+2025-03-11,Old Town,Coffee,91,282.10,
+2025-03-12,Harbour,Bread,64,268.80,6
+2025-03-12,Harbour,Pastry,110,396.00,7
+2025-03-12,Harbour,Coffee,91,282.10,
+2025-03-12,Station,Bread,39,163.80,3
+2025-03-12,Station,Pastry,67,241.20,3
+2025-03-12,Station,Coffee,160,496.00,
+2025-03-12,Old Town,Bread,81,340.20,17
+2025-03-12,Old Town,Pastry,56,201.60,4
+2025-03-12,Old Town,Coffee,81,251.10,
+2025-03-13,Harbour,Bread,67,281.40,5
+2025-03-13,Harbour,Pastry,100,360.00,6
+2025-03-13,Harbour,Coffee,101,313.10,
+2025-03-13,Station,Bread,43,180.60,3
+2025-03-13,Station,Pastry,72,259.20,6
+2025-03-13,Station,Coffee,140,434.00,
+2025-03-13,Old Town,Bread,66,277.20,10
+2025-03-13,Old Town,Pastry,51,183.60,2
+2025-03-13,Old Town,Coffee,85,263.50,
+2025-03-14,Harbour,Bread,63,264.60,5
+2025-03-14,Harbour,Pastry,98,352.80,5
+2025-03-14,Harbour,Coffee,94,291.40,
+2025-03-14,Station,Bread,42,176.40,4
+2025-03-14,Station,Pastry,65,234.00,3
+2025-03-14,Station,Coffee,159,492.90,
+2025-03-14,Old Town,Bread,75,315.00,12
+2025-03-14,Old Town,Pastry,48,172.80,2
+2025-03-14,Old Town,Coffee,77,238.70,
+2025-03-15,Harbour,Bread,84,352.80,10
+2025-03-15,Harbour,Pastry,115,414.00,7
+2025-03-15,Harbour,Coffee,121,375.10,
+2025-03-15,Station,Bread,22,92.40,2
+2025-03-15,Station,Pastry,41,147.60,2
+2025-03-15,Station,Coffee,84,260.40,
+2025-03-15,Old Town,Bread,86,361.20,13
+2025-03-15,Old Town,Pastry,49,176.40,3
+2025-03-15,Old Town,Coffee,87,269.70,
+2025-03-16,Harbour,Bread,94,394.80,10
+2025-03-16,Harbour,Pastry,129,464.40,8
+2025-03-16,Harbour,Coffee,128,396.80,
+2025-03-16,Station,Bread,22,92.40,2
+2025-03-16,Station,Pastry,38,136.80,2
+2025-03-16,Station,Coffee,81,251.10,
+2025-03-16,Old Town,Bread,86,361.20,19
+2025-03-16,Old Town,Pastry,51,183.60,3
+2025-03-16,Old Town,Coffee,92,285.20,
+2025-03-17,Harbour,Bread,66,277.20,5
+2025-03-17,Harbour,Pastry,103,370.80,8
+2025-03-17,Harbour,Coffee,105,325.50,
+2025-03-17,Station,Bread,42,176.40,3
+2025-03-17,Station,Pastry,71,255.60,5
+2025-03-17,Station,Coffee,160,496.00,
+2025-03-17,Old Town,Bread,76,319.20,15
+2025-03-17,Old Town,Pastry,45,162.00,2
+2025-03-17,Old Town,Coffee,81,251.10,
+2025-03-18,Harbour,Bread,64,268.80,6
+2025-03-18,Harbour,Pastry,103,370.80,8
+2025-03-18,Harbour,Coffee,92,285.20,
+2025-03-18,Station,Bread,41,172.20,3
+2025-03-18,Station,Pastry,70,252.00,5
+2025-03-18,Station,Coffee,149,461.90,
+2025-03-18,Old Town,Bread,76,319.20,18
+2025-03-18,Old Town,Pastry,49,176.40,3
+2025-03-18,Old Town,Coffee,81,251.10,
+2025-03-19,Harbour,Bread,65,273.00,5
+2025-03-19,Harbour,Pastry,105,378.00,6
+2025-03-19,Harbour,Coffee,97,300.70,
+2025-03-19,Station,Bread,43,180.60,4
+2025-03-19,Station,Pastry,72,259.20,5
+2025-03-19,Station,Coffee,159,492.90,
+2025-03-19,Old Town,Bread,77,323.40,15
+2025-03-19,Old Town,Pastry,48,172.80,4
+2025-03-19,Old Town,Coffee,76,235.60,
+2025-03-20,Harbour,Bread,61,256.20,4
+2025-03-20,Harbour,Pastry,90,324.00,8
+2025-03-20,Harbour,Coffee,97,300.70,
+2025-03-20,Station,Bread,42,176.40,3
+2025-03-20,Station,Pastry,62,223.20,3
+2025-03-20,Station,Coffee,142,440.20,
+2025-03-20,Old Town,Bread,75,315.00,12
+2025-03-20,Old Town,Pastry,43,154.80,2
+2025-03-20,Old Town,Coffee,74,229.40,
+2025-03-21,Harbour,Bread,69,289.80,8
+2025-03-21,Harbour,Pastry,107,385.20,4
+2025-03-21,Harbour,Coffee,103,319.30,
+2025-03-21,Station,Bread,41,172.20,5
+2025-03-21,Station,Pastry,70,252.00,3
+2025-03-21,Station,Coffee,158,489.80,
+2025-03-21,Old Town,Bread,76,319.20,18
+2025-03-21,Old Town,Pastry,47,169.20,3
+2025-03-21,Old Town,Coffee,78,241.80,
+2025-03-22,Harbour,Bread,83,348.60,8
+2025-03-22,Harbour,Pastry,122,439.20,6
+2025-03-22,Harbour,Coffee,120,372.00,
+2025-03-22,Station,Bread,20,84.00,2
+2025-03-22,Station,Pastry,35,126.00,2
+2025-03-22,Station,Coffee,87,269.70,
+2025-03-22,Old Town,Bread,84,352.80,14
+2025-03-22,Old Town,Pastry,57,205.20,4
+2025-03-22,Old Town,Coffee,98,303.80,
+2025-03-23,Harbour,Bread,77,323.40,8
+2025-03-23,Harbour,Pastry,152,547.20,11
+2025-03-23,Harbour,Coffee,136,421.60,
+2025-03-23,Station,Bread,21,88.20,2
+2025-03-23,Station,Pastry,35,126.00,3
+2025-03-23,Station,Coffee,79,244.90,
+2025-03-23,Old Town,Bread,89,373.80,21
+2025-03-23,Old Town,Pastry,52,187.20,3
+2025-03-23,Old Town,Coffee,89,275.90,
+2025-03-24,Harbour,Bread,59,247.80,5
+2025-03-24,Harbour,Pastry,96,345.60,5
+2025-03-24,Harbour,Coffee,95,294.50,
+2025-03-24,Station,Bread,39,163.80,4
+2025-03-24,Station,Pastry,65,234.00,4
+2025-03-24,Station,Coffee,156,483.60,
+2025-03-24,Old Town,Bread,82,344.40,20
+2025-03-24,Old Town,Pastry,58,208.80,4
+2025-03-24,Old Town,Coffee,88,272.80,
+2025-03-25,Harbour,Bread,69,289.80,8
+2025-03-25,Harbour,Pastry,101,363.60,5
+2025-03-25,Harbour,Coffee,96,297.60,
+2025-03-25,Station,Bread,39,163.80,2
+2025-03-25,Station,Pastry,68,244.80,4
+2025-03-25,Station,Coffee,133,412.30,
+2025-03-25,Old Town,Bread,74,310.80,18
+2025-03-25,Old Town,Pastry,52,187.20,3
+2025-03-25,Old Town,Coffee,81,251.10,
+2025-03-26,Harbour,Bread,59,247.80,5
+2025-03-26,Harbour,Pastry,114,410.40,7
+2025-03-26,Harbour,Coffee,91,282.10,
+2025-03-26,Station,Bread,43,180.60,5
+2025-03-26,Station,Pastry,69,248.40,3
+2025-03-26,Station,Coffee,157,486.70,
+2025-03-26,Old Town,Bread,79,331.80,18
+2025-03-26,Old Town,Pastry,52,187.20,3
+2025-03-26,Old Town,Coffee,83,257.30,
+2025-03-27,Harbour,Bread,60,252.00,4
+2025-03-27,Harbour,Pastry,95,342.00,5
+2025-03-27,Harbour,Coffee,98,303.80,
+2025-03-27,Station,Bread,43,180.60,4
+2025-03-27,Station,Pastry,63,226.80,4
+2025-03-27,Station,Coffee,166,514.60,
+2025-03-27,Old Town,Bread,80,336.00,10
+2025-03-27,Old Town,Pastry,45,162.00,2
+2025-03-27,Old Town,Coffee,85,263.50,
+2025-03-28,Harbour,Bread,61,256.20,5
+2025-03-28,Harbour,Pastry,90,324.00,5
+2025-03-28,Harbour,Coffee,98,303.80,
+2025-03-28,Station,Bread,44,184.80,4
+2025-03-28,Station,Pastry,61,219.60,3
+2025-03-28,Station,Coffee,146,452.60,
+2025-03-28,Old Town,Bread,72,302.40,15
+2025-03-28,Old Town,Pastry,56,201.60,2
+2025-03-28,Old Town,Coffee,84,260.40,
+2025-03-29,Harbour,Bread,92,386.40,8
+2025-03-29,Harbour,Pastry,136,489.60,5
+2025-03-29,Harbour,Coffee,128,396.80,
+2025-03-29,Station,Bread,21,88.20,2
+2025-03-29,Station,Pastry,36,129.60,2
+2025-03-29,Station,Coffee,82,254.20,
+2025-03-29,Old Town,Bread,81,340.20,16
+2025-03-29,Old Town,Pastry,60,216.00,4
+2025-03-29,Old Town,Coffee,85,263.50,
+2025-03-30,Harbour,Bread,82,344.40,6
+2025-03-30,Harbour,Pastry,140,504.00,6
+2025-03-30,Harbour,Coffee,126,390.60,
+2025-03-30,Station,Bread,21,88.20,2
+2025-03-30,Station,Pastry,33,118.80,2
+2025-03-30,Station,Coffee,76,235.60,
+2025-03-30,Old Town,Bread,80,336.00,17
+2025-03-30,Old Town,Pastry,57,205.20,4
+2025-03-30,Old Town,Coffee,111,344.10,
