@@ -43,6 +43,8 @@ Open http://localhost:3000. Everything except the assistant works without a key.
 
 After changing colours, run `npm run check:brand`. It tells you if any text would be hard to read.
 
+A coding agent can do this for you. It finds its instructions in `AGENTS.md`.
+
 ## The assistant
 
 Copy `.env.example` to `.env.local` and fill in one of the choices in it: Gemini, Claude, OpenAI, Grok, a local model, any service with the Chat Completions API, or a coding agent on your computer. When the server starts, it says which AI it uses.

@@ -25,6 +25,12 @@ npm run dev
 
 The store and the analyst open at http://localhost:3000, and the report at http://localhost:5173. You can look around all three without a key.
 
+To begin a project with only one of them, copy its folder:
+
+```sh
+npx giget@latest gh:akshaysuresh98/ownlabel/store my-shop
+```
+
 ## Make it yours
 
 Everything that says whose app it is sits in `brand.config.ts`: the name, the logo, the colours, the typeface, and how numbers and dates are written. Products, articles, survey questions and numbers are in `content/`.
@@ -64,9 +70,9 @@ Good to know before you choose:
 
 ## Work on it with a coding agent
 
-[AGENTS.md](AGENTS.md) tells a coding agent where things are, what to change for a new brand, and which checks to run. Codex, Grok Build, Cursor, GitHub Copilot and many others read it by themselves. Claude Code and Gemini CLI get to it through `CLAUDE.md` and `GEMINI.md`. So you can simply ask:
+Each app has an `AGENTS.md`. It tells a coding agent where things are, what to change for a new brand, and which checks to run. Codex, Grok Build, Cursor, GitHub Copilot and many others read it by themselves. Claude Code and Gemini CLI get to it through `CLAUDE.md` and `GEMINI.md`. So open the folder of an app in your agent, and simply ask:
 
-> Turn the store into a shop for a pottery called Kiln. Dark green ink, five products, prices in euros.
+> Turn this into a shop for a pottery called Kiln. Dark green ink, five products, prices in euros.
 
 ## Check your changes
 

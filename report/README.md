@@ -47,6 +47,8 @@ npm run check:brand   # text that is hard to read, and chart colours that are to
 npm run check:data    # shares that don't add up to 100, groups that don't add up to the total, and other slips
 ```
 
+A coding agent can do all of this for you. It finds its instructions in `AGENTS.md`.
+
 ## Put it online
 
 ```sh

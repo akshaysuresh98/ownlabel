@@ -56,6 +56,8 @@ After changing colours, run `npm run check:brand`. It tells you if any text woul
 
 The words on buttons and forms are in `src/`. What the AI is told is in `agent/` for Gemini and in `server/python/instructions.md` for every other AI.
 
+A coding agent can do all of this for you. It finds its instructions in `AGENTS.md`.
+
 The example is about an invented bakery. To make your own, change `scripts/example.py` and run it:
 
 ```sh
