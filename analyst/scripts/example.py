@@ -3,10 +3,10 @@
 
 The sales figures are made up, with a fixed seed so that they never change. The
 report is not made up: it goes through the same make_chart.py and
-build_report.py that the agent uses, and every number in the text below is
-worked out from the data.
+build_report.py that Claude uses, and every number in the text below is worked
+out from the data.
 
-    pip install -r agent/requirements.txt
+    pip install -r scripts/requirements.txt
     python scripts/example.py
 """
 
@@ -25,7 +25,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "example"
-SKILLS = ROOT / "agent" / "skills"
+HELPERS = ROOT / "server" / "python"
 SAMPLE = "bakery-sales.csv"
 QUESTION = "Which branch is growing fastest, and what is behind it?"
 
@@ -69,7 +69,7 @@ def make_sales(path):
 
 
 def analyse(work):
-    """What the agent would do: tables, charts and findings, all from the data."""
+    """What Claude would do: tables, charts and findings, all from the data."""
     df = pd.read_csv(work / "data" / SAMPLE, parse_dates=["date"])
     tables = work / "data" / "analysis"
     tables.mkdir(parents=True)
@@ -110,7 +110,7 @@ def analyse(work):
         ("waste_share_percent", "heatmap", None, None, "Share of baking thrown away (%)", []),
     ]
     for name, kind, x, y, title, extra in charts:
-        run(SKILLS / "visualization/scripts/make_chart.py", "--workspace", work, "--data", f"data/analysis/{name}.csv",
+        run(HELPERS / "make_chart.py", "--workspace", work, "--data", f"data/analysis/{name}.csv",
             "--type", kind, "--title", title, "--output", f"charts/{name}.png",
             *(["--x", x, "--y", y] if x else []), *extra)
 
@@ -162,7 +162,7 @@ def main():
         (work / "data").mkdir()
         shutil.copy(OUT / SAMPLE, work / "data" / SAMPLE)
         analyse(work)
-        run(SKILLS / "reporting/scripts/build_report.py", "--workspace", work, "--question", QUESTION, "--dataset-name", "bakery-sales")
+        run(HELPERS / "build_report.py", "--workspace", work, "--question", QUESTION, "--dataset-name", "bakery-sales")
         report = json.loads((work / "data" / "report.json").read_text(encoding="utf-8"))
         report["generated_at"] = "2025-03-31"
         for chart in report["charts"]:

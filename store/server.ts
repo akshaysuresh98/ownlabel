@@ -5,26 +5,14 @@
  * This file has been changed from its original version.
  */
 
-import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import express from 'express';
-import { chooseAi } from './server/ai/choose';
 import { LIMITS, answer, cleanHistory } from './server/assistant';
+import { settings } from './server/env';
 import { rateLimit } from './server/rate-limit';
 
-// Values already set in the environment win, then .env.local, then .env.
-for (const file of ['.env.local', '.env']) {
-  if (existsSync(file)) process.loadEnvFile(file);
-}
-
-const PORT = Number(process.env.PORT) || 3000;
-// API_KEY and GEMINI_MODEL are older names. They still work.
-const ai = chooseAi({
-  ...process.env,
-  GEMINI_API_KEY: process.env.GEMINI_API_KEY || process.env.API_KEY,
-  AI_MODEL: process.env.AI_MODEL || process.env.GEMINI_MODEL,
-});
+const { ai, port } = settings;
 const isDev = process.argv.includes('--dev');
 // Nobody waits longer than this for an answer in a shop.
 const TIME_LIMIT = 90_000;
@@ -33,7 +21,7 @@ async function start() {
   const app = express();
   const server = createServer(app);
   app.disable('x-powered-by');
-  app.set('trust proxy', Number(process.env.TRUST_PROXY) || 0);
+  app.set('trust proxy', settings.trustProxy);
   app.use(express.json({ limit: '64kb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -83,12 +71,14 @@ async function start() {
     });
   }
 
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`[store] Open http://localhost:${PORT}`);
+  // Claude Code answers with someone's own account. Then only this computer can open the shop.
+  const address = ai.kind === 'claude-code' ? '127.0.0.1' : '0.0.0.0';
+  server.listen(port, address, () => {
+    console.log(`[store] Open http://localhost:${port}`);
     console.log(ai.problem ? `[store] The shop assistant is off. ${ai.problem}` : `[store] The shop assistant uses ${ai.name}.`);
   });
   server.on('error', (error: NodeJS.ErrnoException) => {
-    console.error(error.code === 'EADDRINUSE' ? `[store] Port ${PORT} is taken. Set PORT to another number.` : error);
+    console.error(error.code === 'EADDRINUSE' ? `[store] Port ${port} is taken. Set PORT to another number.` : error);
     process.exit(1);
   });
 }

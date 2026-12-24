@@ -30,7 +30,7 @@ export interface ReportChart {
   file: string;
   caption?: string;
   type?: string;
-  /** Where the picture is, added by the server once it has fetched it from the sandbox. */
+  /** Where the picture is, added by the server once it has saved it. */
   image?: string;
   data?: ChartData;
 }
@@ -65,7 +65,7 @@ const cell = (value: unknown): Cell =>
 const cells = (row: unknown): Cell[] | null => (Array.isArray(row) ? row.map(cell) : null);
 
 /**
- * Turns whatever the agent wrote into a report that is safe to show. The report
+ * Turns whatever Claude wrote into a report that is safe to show. The report
  * comes from a model, so any part of it can be missing or have the wrong shape.
  */
 export function readReport(raw: unknown): AnalysisReport | null {

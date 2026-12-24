@@ -17,7 +17,9 @@ The results of a survey as one interactive page. It builds into a single HTML fi
 
 ## Start
 
-You need [Node.js](https://nodejs.org) 22.18 or later.
+Ask Claude Code to install this app and to turn your results into the report. It finds the steps in `CLAUDE.md`.
+
+To do it by hand, you need [Node.js](https://nodejs.org) 22.18 or later.
 
 ```sh
 npm install
@@ -47,7 +49,7 @@ npm run check:brand   # text that is hard to read, and chart colours that are to
 npm run check:data    # shares that don't add up to 100, groups that don't add up to the total, and other slips
 ```
 
-A coding agent can do all of this for you. It finds its instructions in `AGENTS.md`.
+Claude Code can do all of this for you.
 
 ## Put it online
 

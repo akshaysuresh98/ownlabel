@@ -29,7 +29,7 @@ export function Steps({ steps, isLive = false }: { steps: Step[]; isLive?: boole
 }
 
 function StepBody({ step, isLast }: { step: Step; isLast: boolean }) {
-  const { kind, text, file, output } = step;
+  const { kind, text, output } = step;
   if (kind === 'note') return <p>{text}</p>;
   if (kind === 'text') return <Markdown>{text}</Markdown>;
   if (kind === 'thinking') {
@@ -41,19 +41,15 @@ function StepBody({ step, isLast }: { step: Step; isLast: boolean }) {
       </details>
     );
   }
-  const subject = subjectOf(text) || file;
+  const subject = subjectOf(text);
   return (
     <details>
       <summary>
-        <strong>{stageOf(text) ?? (file ? 'Working on a file' : 'Running code')}</strong>
+        <strong>{stageOf(text) ?? 'Running code'}</strong>
         {subject && <span className="subject">{subject}</span>}
       </summary>
-      {text && (
-        <>
-          <h4>{file ? `Code in ${file}` : 'Code'}</h4>
-          <pre tabIndex={0}>{text}</pre>
-        </>
-      )}
+      <h4>Code</h4>
+      <pre tabIndex={0}>{text}</pre>
       {output !== undefined && (
         <>
           <h4>Output</h4>

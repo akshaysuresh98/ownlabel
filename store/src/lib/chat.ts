@@ -12,7 +12,7 @@ export interface ChatTurn {
 
 const PROBLEMS: Record<string, string> = {
   not_configured: import.meta.env.DEV
-    ? 'The assistant has no AI yet. The .env.example file shows how to add one. Then restart the server.'
+    ? 'The assistant is not connected to Claude yet. Ask Claude Code to connect it, or look into .env.example. Then restart the server.'
     : 'The assistant is not available right now. Everything else in the shop still works.',
   too_many_messages: 'That was a lot of questions at once. Wait a minute, then send this one again.',
 };

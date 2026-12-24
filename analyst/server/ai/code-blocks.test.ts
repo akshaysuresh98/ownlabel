@@ -26,15 +26,18 @@ test('other blocks and answers without one are only words', () => {
   }
 });
 
-test('runs a whole conversation, and forgets what the AI made up', async () => {
+test('runs a whole conversation, and forgets what Claude made up', async () => {
   const seen: Options[] = [];
+  const heard: string[] = [];
   const answers = ['Looking.\n```python\nprint(6 * 7)\n```\nOutput: 41', 'It is 42.'];
   const conversation = withCodeBlocks(
-    { ai: chooseAi({}), instructions: 'Be brief.', tool: { name: 'python', description: 'Runs Python.', input: 'code' } },
+    { ai: chooseAi({}), instructions: 'Be brief.', tool: { name: 'python', description: 'Runs Python.', input: 'code' }, onText: (text) => heard.push(text) },
     (options) => ({
       async send(message) {
         seen.push({ ...options, history: [...options.history!, { role: 'user', text: String(message) }] });
-        return { text: answers.shift()!, calls: [] };
+        const text = answers.shift()!;
+        options.onText?.(text);
+        return { text, calls: [] };
       },
     }),
   );
@@ -43,6 +46,7 @@ test('runs a whole conversation, and forgets what the AI made up', async () => {
   assert.deepEqual(first, { text: 'Looking.\n', calls: [{ id: 'block', input: 'print(6 * 7)' }] });
   const second = await conversation.send([{ id: 'block', output: '42' }]);
   assert.deepEqual(second, { text: 'It is 42.', calls: [] });
+  assert.deepEqual(heard, ['Looking.\n', 'It is 42.'], 'the reader gets the words, without the code and the guess');
 
   assert.match(seen[0].instructions, /^Be brief\.[\s\S]*Runs Python\.[\s\S]*```python/);
   assert.equal(seen[0].tool, undefined);

@@ -8,7 +8,7 @@
 import type { ColumnType } from '../../lib/csv';
 import type { PageEvent } from '../../lib/events';
 import type { AnalysisReport } from '../../lib/report';
-import { readCall, stageOf } from './steps';
+import { stageOf } from './steps';
 
 export interface Step {
   kind: 'note' | 'thinking' | 'text' | 'tool';
@@ -16,10 +16,8 @@ export interface Step {
   at: number;
   /** The words, or the code that was run. */
   text: string;
-  /** What a tool gave back. Missing while it is still running. */
+  /** What the code printed. Missing while it is still running. */
   output?: string;
-  /** The file that the code goes into, or that is read. */
-  file?: string;
 }
 
 export interface Turn {
@@ -100,21 +98,15 @@ export function applyEvent(turn: Turn, event: PageEvent, at: number): Turn {
     case 'text': {
       if (!event.text) return turn;
       if (last?.kind !== event.type) return { ...turn, steps: [...steps, { kind: event.type, at, text: event.text }] };
-      // Some services send the next few words, and some send everything so far.
-      if (event.text === last.text) return turn;
-      const text = event.text.startsWith(last.text) ? event.text : last.text + event.text;
-      return { ...turn, steps: [...steps.slice(0, -1), { ...last, text }] };
+      return { ...turn, steps: [...steps.slice(0, -1), { ...last, text: last.text + event.text }] };
     }
 
-    case 'tool_call': {
-      const { code, file } = readCall(event.arguments);
-      return { ...turn, stage: stageOf(code) ?? turn.stage, steps: [...steps, { kind: 'tool', at, text: code, file }] };
-    }
+    case 'tool_call':
+      return { ...turn, stage: stageOf(event.code) ?? turn.stage, steps: [...steps, { kind: 'tool', at, text: event.code }] };
 
     case 'tool_result': {
       const output = event.result.length > MAX_OUTPUT ? `${event.result.slice(0, MAX_OUTPUT)}…` : event.result;
       const waiting = steps.findIndex((step) => step.kind === 'tool' && step.output === undefined);
-      if (waiting < 0) return { ...turn, steps: [...steps, { kind: 'tool', at, text: '', output }] };
       return { ...turn, steps: steps.map((step, i) => (i === waiting ? { ...step, output } : step)) };
     }
 
@@ -124,15 +116,6 @@ export function applyEvent(turn: Turn, event: PageEvent, at: number): Turn {
     default:
       return turn;
   }
-}
-
-/** Models sometimes write a call into their answer in place of making it. */
-export function cleanText(text: string): string {
-  return text
-    .replace(/call:default_api:[\w!:#-]+(?:\s*\{[\s\S]*?\})?/g, '')
-    .replace(/call:default_api:\S+/g, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
 }
 
 /** The heading of a report. Some reports have no title of their own, or only the name of the data. */

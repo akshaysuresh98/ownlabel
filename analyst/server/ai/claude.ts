@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/** Claude's API, with a key from ANTHROPIC_API_KEY or a sign-in made with `ant auth login`. */
+
 import Anthropic from '@anthropic-ai/sdk';
 import type { Call, Conversation, Options, Result } from './conversation';
 import { AiProblem, explain, untilWhole } from './problems';
@@ -12,18 +14,16 @@ type MessageParam = Anthropic.Beta.BetaMessageParam;
 
 export function claude(options: Options): Conversation {
   const { ai, instructions, history = [], tool, effort = 'medium', signal, onText, onThinking } = options;
-  // Without a key, the SDK looks for a sign-in made with `ant auth login`.
-  const client = new Anthropic({ apiKey: ai.key || undefined, baseURL: ai.url });
-  // Another address can be a gateway that only knows the basics of the API.
-  const isAnthropic = !ai.url;
+  const client = new Anthropic();
   const isOlderModel = /-4-[0-5]\b/.test(ai.model);
   /** If a safety check declines a request by mistake, another Claude model answers it. */
-  const canFallBack = isAnthropic && /^claude-(fable|mythos|opus|sonnet)-5/.test(ai.model);
+  const canFallBack = /^claude-(fable|mythos|opus|sonnet)-5/.test(ai.model);
 
   const request: Omit<Anthropic.Beta.MessageCreateParamsNonStreaming, 'messages'> = {
     model: ai.model,
     max_tokens: 64_000,
     system: instructions,
+    cache_control: { type: 'ephemeral' },
     ...(tool && {
       tools: [
         {
@@ -36,12 +36,11 @@ export function claude(options: Options): Conversation {
             additionalProperties: false,
           },
           // Sends long code while it is being written. readCalls() checks it, because the API then does not.
-          ...(isAnthropic && { eager_input_streaming: true }),
+          eager_input_streaming: true,
         },
       ],
     }),
     ...(!isOlderModel && { thinking: { type: 'adaptive' as const, display: 'summarized' as const }, output_config: { effort } }),
-    ...(isAnthropic && { cache_control: { type: 'ephemeral' as const } }),
     ...(canFallBack && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }),
   };
 
@@ -56,7 +55,7 @@ export function claude(options: Options): Conversation {
       if (onThinking) stream.on('thinking', (text) => onThinking(text));
       return await stream.finalMessage();
     } catch (error) {
-      if (error instanceof Anthropic.CredentialsError) throw explain(ai, error, 401);
+      if (error instanceof Anthropic.CredentialsError) throw explain(error, ai.model, 401);
       throw error;
     }
   }

@@ -55,7 +55,7 @@ export function themeCss(brand: Brand): string {
   return `${screen}@media print{:root{${paper}}}.print{${paper}}${logo}`;
 }
 
-/** The colours that agent/skills/visualization/scripts/make_chart.py draws with. */
+/** The colours that server/python/make_chart.py draws with. */
 export function chartTheme(brand: Brand) {
   const { ink, paper, band, muted, line } = themeColors(brand);
   return { series: brand.theme.charts, ink, muted, line, paper, low: band };

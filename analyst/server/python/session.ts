@@ -27,7 +27,7 @@ interface Answer extends PythonResult {
 /** Why this computer cannot run Python safely, or null when it can. */
 export const pythonProblem = process.allowedNodeEnvironmentFlags.has('--allow-net')
   ? null
-  : `Node ${process.versions.node} cannot keep the analysis away from the network. Install Node 26 or newer, or use AI_PROVIDER=gemini, which runs the analysis at Google.`;
+  : `Node ${process.versions.node} cannot keep the analysis away from the network. Install Node 26 or newer.`;
 
 /**
  * Python for one analysis. Variables stay between calls, and so do the files in

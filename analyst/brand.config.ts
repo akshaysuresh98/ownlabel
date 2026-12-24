@@ -65,7 +65,7 @@ export const brand: Brand = {
     marker: '#FFE14A',
     /** Errors and the Stop button. */
     alert: '#B3261E',
-    /** Used in this order, here and in the pictures that the agent draws. */
+    /** Used in this order, here and in the pictures of the charts. */
     charts: ['#106C3E', '#337AEF', '#E66700', '#622CB5', '#E0AB22', '#BF2A82'],
     /** To change a typeface, also change the imports in src/main.tsx and src/lib/pdf.ts. */
     fontFamily: "'Atkinson Hyperlegible Next Variable', 'Atkinson Fallback', Arial, sans-serif",
@@ -87,8 +87,8 @@ export const brand: Brand = {
   ],
 
   /**
-   * The words above the Run button about where the data goes. By default they fit
-   * the AI that the server uses (see server/notice.ts). To write your own:
+   * The words below the Run button about where the data goes. By default they say
+   * what Claude gets to see (see server/notice.ts). To write your own:
    * { text: 'Your files go to …', links: [{ label: 'Privacy', href: 'https://…' }] }
    */
   notice: null,

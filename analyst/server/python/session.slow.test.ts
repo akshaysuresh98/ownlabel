@@ -13,9 +13,9 @@ import { PythonSession } from './session';
 
 const text = (value: string) => Buffer.from(value);
 const system = new Map([
-  ['/.agents/skills/visualization/scripts/make_chart.py', readFileSync('agent/skills/visualization/scripts/make_chart.py')],
-  ['/.agents/skills/reporting/scripts/build_report.py', readFileSync('agent/skills/reporting/scripts/build_report.py')],
-  ['/.agents/request.json', text(JSON.stringify({ question: 'Which "one" sells $most?', dataset_name: 'Shops' }))],
+  ['/helpers/make_chart.py', readFileSync('server/python/make_chart.py')],
+  ['/helpers/build_report.py', readFileSync('server/python/build_report.py')],
+  ['/helpers/request.json', text(JSON.stringify({ question: 'Which "one" sells $most?', dataset_name: 'Shops' }))],
 ]);
 const sales = 'day;shop;revenue\n2026-01-01;Harbour;"1 200,50"\n2026-01-02;Old Town;30\n2026-01-03;Harbour;\n';
 
@@ -58,6 +58,7 @@ save_table(by_shop, 'Revenue by shop')
 make_chart(by_shop, 'bar', x='shop', y='revenue', title='Revenue by shop', ylabel='Revenue')
 save_report('Harbour leads', 'Harbour sells most.', [{'title': 'Harbour', 'detail': 'Far ahead.', 'metric': 'Revenue', 'value': 1200.5}], ['Ask why.'])`);
   assert.match(output, /Report saved to/);
+  assert.doesNotMatch(output, /Warning/);
   const report = JSON.parse(session.files.get('data/report.json')!.toString());
   assert.equal(report.question, 'Which "one" sells $most?');
   assert.equal(report.title, 'Harbour leads');

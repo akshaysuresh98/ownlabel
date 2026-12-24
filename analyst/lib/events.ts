@@ -12,8 +12,9 @@ export type PageEvent =
   | { type: 'info'; message: string }
   | { type: 'session'; environmentId: string }
   | { type: 'thinking' | 'text'; text: string }
-  | { type: 'tool_call'; name: string; arguments: unknown }
-  | { type: 'tool_result'; name?: string; result: string }
+  /** A piece of Python, and then what it printed. */
+  | { type: 'tool_call'; code: string }
+  | { type: 'tool_result'; result: string }
   | { type: 'report_data'; data: AnalysisReport }
   | { type: 'error'; message: string }
   | { type: 'status'; status: 'completed' };
@@ -23,8 +24,6 @@ export interface ServerStatus {
   ready: boolean;
   /** What has to be done before it can run an analysis. */
   problem: string | null;
-  /** The name of the AI in use. */
-  ai: string;
   /** Where the data goes. */
   notice: { text: string; links: { label: string; href: string }[] };
   used: number;

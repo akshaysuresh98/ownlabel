@@ -11,8 +11,7 @@
  *
  * 1. Every value in this module originates from an unauthenticated HTTP
  *    request. It MUST NEVER be interpolated into generated source code
- *    (Python, shell, ...). The sandbox only ever receives these values as a
- *    JSON manifest that the static `agent/download_gcs.py` script parses.
+ *    (Python, shell, ...). Only the server uses it, to fetch the file.
  * 2. URIs are validated against the GCS bucket/object naming rules before
  *    they are used anywhere, and rejected with a 400 otherwise.
  * 3. Service-account credentials never leave the server process.
@@ -26,32 +25,10 @@ export interface GcsObjectRef {
   readonly object: string;
 }
 
-/** One entry of the download manifest handed to the sandbox. */
-export interface GcsManifestEntry extends GcsObjectRef {
-  /** Absolute path inside the sandbox the object is written to. */
-  readonly target: string;
-}
-
-/** Shape of `/.agents/gcs_manifest.json`. Keep in sync with download_gcs.py. */
-export interface GcsManifest {
-  /** Public base URL of this server, used for the allowlisted proxy path. */
-  readonly serverUrl: string | null;
-  readonly files: readonly GcsManifestEntry[];
-}
-
 /** Result of {@link parseGcsUri}: a validated reference or a user-facing error. */
 export type GcsUriParseResult =
   | { readonly ok: true; readonly ref: GcsObjectRef }
   | { readonly ok: false; readonly error: string };
-
-/** Sandbox path of the manifest consumed by `agent/download_gcs.py`. */
-export const GCS_MANIFEST_TARGET = "/.agents/gcs_manifest.json";
-
-/** Sandbox directory all dataset files are staged in. */
-export const SANDBOX_DATA_DIR = "/.agents/data";
-
-/** Sandbox path of the static download script (checked in under agent/). */
-export const SANDBOX_DOWNLOAD_SCRIPT = "/.agents/download_gcs.py";
 
 const GS_SCHEME = "gs://";
 const GCS_JSON_API_BASE_URL = "https://storage.googleapis.com/storage/v1/b/";
@@ -119,8 +96,8 @@ export function buildGcsObjectMediaUrl(ref: GcsObjectRef): string {
  * Parses the `GCS_ALLOWED_BUCKETS` environment variable (comma separated).
  *
  * An empty set means "no restriction on which buckets may be referenced", in
- * which case only anonymously readable objects can be downloaded because no
- * credentials are ever attached outside of the allowlisted proxy path.
+ * which case only anonymously readable objects can be downloaded, because
+ * credentials are only ever attached for buckets in the allowlist.
  */
 export function parseAllowedBuckets(
   envValue: string | undefined,
@@ -144,19 +121,9 @@ export function isBucketAllowed(
  * Whether the server may attach its own credentials when fetching `bucket`.
  * Unlike {@link isBucketAllowed}, an empty allowlist denies everything.
  */
-export function isBucketProxyAllowed(
+export function mayUseServiceAccount(
   bucket: string,
   allowedBuckets: ReadonlySet<string>,
 ): boolean {
   return allowedBuckets.has(bucket);
-}
-
-/**
- * Serializes the manifest consumed by the static `agent/download_gcs.py`.
- *
- * `JSON.stringify` is the only encoding step: no user-controlled value is ever
- * concatenated into code.
- */
-export function buildGcsManifest(manifest: GcsManifest): string {
-  return JSON.stringify(manifest, null, 2);
 }

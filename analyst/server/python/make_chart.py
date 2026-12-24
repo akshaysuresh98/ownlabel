@@ -37,9 +37,12 @@ import json
 import math
 import os
 import sys
+import warnings
 
 import matplotlib
 
+# These are about Matplotlib's own code, so whoever reads the output cannot help it.
+warnings.filterwarnings("ignore", category=matplotlib.MatplotlibDeprecationWarning)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
@@ -47,9 +50,7 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator, NullLocator  # noqa: E
 import pandas as pd  # noqa: E402
 
 # The server writes this file from brand.config.ts. The defaults match the template.
-THEME_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "chart_theme.json"
-)
+THEME_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chart_theme.json")
 DEFAULT_THEME = {
     "series": ["#106C3E", "#337AEF", "#E66700", "#622CB5", "#E0AB22", "#BF2A82"],
     "ink": "#0F3D2A",

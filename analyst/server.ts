@@ -11,12 +11,11 @@ import express, { type ErrorRequestHandler } from 'express';
 import { MAX_FILES } from './lib/limits';
 import type { ServerStatus } from './lib/events';
 import { analyze } from './server/analyze';
-import { downloadFile } from './server/download';
-import { engine } from './server/engine';
 import { settings } from './server/env';
 import { DailyLimit } from './server/limit';
 import { noticeFor } from './server/notice';
 import { removeOldOutput, serveChart } from './server/output';
+import { engine } from './server/python/engine';
 import { cancelRun } from './server/runs';
 
 const isDev = process.argv.includes('--dev');
@@ -39,7 +38,6 @@ async function start() {
     const status: ServerStatus = {
       ready: !engine.problem,
       problem: engine.problem,
-      ai: engine.name,
       notice: noticeFor(settings.ai),
       used: limit.used,
       limit: limit.limit,
@@ -48,7 +46,6 @@ async function start() {
   });
   app.post('/api/analyze', analyze(limit));
   app.post('/api/cancel', cancelRun);
-  app.get('/api/download-file', downloadFile);
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'There is nothing at this address.' });
   });
@@ -81,12 +78,14 @@ async function start() {
   };
   app.use(onError);
 
-  server.listen(settings.port, '0.0.0.0', () => {
+  // Claude Code answers with someone's own account. Then only this computer can open the app.
+  const address = settings.ai.kind === 'claude-code' ? '127.0.0.1' : '0.0.0.0';
+  server.listen(settings.port, address, () => {
     console.log(`[analyst] Open http://localhost:${settings.port}`);
     if (engine.problem) console.log(`[analyst] Only the example report works so far. ${engine.problem}`);
     else {
       console.log(`[analyst] Analyses use ${[engine.name, settings.ai.model].filter(Boolean).join(', ')}`);
-      engine.prepare?.().catch((error) => console.error('[analyst] The Python packages could not be downloaded:', error));
+      engine.prepare().catch((error) => console.error('[analyst] The Python packages could not be downloaded:', error));
     }
   });
   // An analysis can take many minutes.

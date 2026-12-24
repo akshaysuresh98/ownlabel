@@ -1,20 +1,36 @@
 # ownlabel
 
-Three finished web apps to publish under your own name: a store, a data analyst and an interactive report. Change one file in each, and it carries your brand.
+Three finished web apps to publish under your own name: a store, a data analyst and an interactive report. Claude Code installs the one you want, puts your brand on it, and does the thinking inside it.
 
 ![Three boxes on a shelf, labelled Store, Analyst and Report. Each has a picture of the app and a place for your name.](docs/cover.png)
 
-| App | What it does | Does it need an AI? |
+| App | What it does | Does it need Claude? |
 |---|---|---|
 | [Store](store/) | A shop front with product pages, a cart, a journal, and an assistant that answers questions about the products | Only for the assistant |
-| [Analyst](analyst/) | You add CSV files and ask a question. It answers with charts, tables and findings, and saves them as a PDF | Yes. The example report opens without one |
+| [Analyst](analyst/) | You add CSV files and ask a question. It answers with charts, tables and findings, and saves them as a PDF | Yes. The example report opens without it |
 | [Report](report/) | Turns the results of a survey into one interactive page, in a single HTML file | No |
 
 Each folder is a complete app with its own packages. Take the one you need and leave the rest.
 
-## Start
+## Start with Claude Code
 
-You need [Node.js](https://nodejs.org) 22.18 or later.
+[Fork this repository](https://github.com/akshaysuresh98/ownlabel/fork). Then open [Claude Code](https://claude.com/product/claude-code) on your computer and paste this, with your own name in the address:
+
+> Clone https://github.com/YOUR-NAME/ownlabel, read its CLAUDE.md, and install the store for me.
+
+Claude installs the app, connects it to itself, tests the connection, and gives you an address to open. From then on, the app is the screen and Claude does the thinking, with the account that you are signed in to. You don't need a key. For the other two apps, write "the analyst" or "the report".
+
+Then tell Claude what the app should become:
+
+> Turn this into a shop for a pottery called Kiln. Dark green ink, five products, prices in euros.
+
+> The answers to our survey are in survey.csv. Turn them into the report, with our name and our orange.
+
+Each app has a `CLAUDE.md` that says how to set it up, what to change for a new brand, and which checks to run. Claude Code reads it by itself.
+
+## Start by hand
+
+You need [Node.js](https://nodejs.org) 22.18 or later, and 26 or later for the analyst.
 
 ```sh
 git clone https://github.com/akshaysuresh98/ownlabel.git
@@ -23,7 +39,7 @@ npm install
 npm run dev
 ```
 
-The store and the analyst open at http://localhost:3000, and the report at http://localhost:5173. You can look around all three without a key.
+The store and the analyst open at http://localhost:3000, and the report at http://localhost:5173. You can look around all three without Claude.
 
 To begin a project with only one of them, copy its folder:
 
@@ -41,38 +57,26 @@ After changing colours, run `npm run check:brand`. It tells you if any text woul
 
 Both rows are the same code. In the bottom row, only `brand.config.ts` is different.
 
-## Choose an AI
+## Connect Claude
 
-The store's assistant and the analyst work with the AI that you already have. Copy `.env.example` to `.env.local`, fill in one of these, and restart the server:
+The store's assistant and the analyst can reach Claude in two ways. Claude Code sets up the first one when it installs the app. To do it by hand, copy `.env.example` to `.env.local`, fill in one of the two, and restart the server.
 
-| AI | What to fill in |
-|---|---|
-| Gemini | `GEMINI_API_KEY` |
-| Claude | `ANTHROPIC_API_KEY`, or `AI_PROVIDER=claude` if you sign in as shown below |
-| ChatGPT's models, from OpenAI | `OPENAI_API_KEY` |
-| Grok | `XAI_API_KEY` |
-| Claude Code, Codex, Gemini CLI or Grok Build on your computer | `AI_PROVIDER=claude-code`, `codex`, `gemini-cli` or `grok-build` |
-| Ollama, LM Studio, vLLM, OpenRouter, Mistral, DeepSeek, Groq, and anything else with the Chat Completions API | `AI_BASE_URL` and `AI_MODEL`, and `AI_API_KEY` if it wants a key |
-| Any other program that reads a question and prints an answer | `AI_PROVIDER=command` and `AI_COMMAND` |
+| Way | For whom | What to fill in |
+|---|---|---|
+| Claude Code on your computer | Only you. The app uses the account that Claude Code is signed in to, and opens on no other computer | `AI_PROVIDER=claude-code` |
+| Claude's API | Everyone who can open your site. You pay for each answer | `ANTHROPIC_API_KEY=` and [your key](https://platform.claude.com/settings/keys) |
 
-`AI_MODEL` picks another model than the usual one. To use Claude without making a key, sign in first:
+`npm run check:ai` asks Claude a question and tells you if it works. `AI_MODEL` picks another model than the usual one. To use the API without making a key, write `AI_PROVIDER=claude` and sign in:
 
 ```sh
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
-Good to know before you choose:
+Good to know:
 
-- **A coding agent is for your own use.** It works with the account that you are signed in to, so you don't need a key. For a site that other people use, take an API key. Grok Build also adds your own rules and skills to each question.
-- **The analyst runs Python that the AI writes.** With Gemini, that happens in a sandbox at Google. With every other AI, it happens on your server, which then needs Node.js 26 or later. [What that means for a public site](analyst/README.md#before-you-put-it-online)
-- **Claude Opus 5.6 is the usual Claude model.** It needs an Anthropic account that keeps data for 30 days. If a safety check declines a question, another Claude model answers it.
-- **No connection has been tried with a live account yet.** All of them were tested against stand-ins that answer like the real services, and the four coding agents with their real programs. If one gives you trouble, please open an issue.
-
-## Work on it with a coding agent
-
-Each app has an `AGENTS.md`. It tells a coding agent where things are, what to change for a new brand, and which checks to run. Codex, Grok Build, Cursor, GitHub Copilot and many others read it by themselves. Claude Code and Gemini CLI get to it through `CLAUDE.md` and `GEMINI.md`. So open the folder of an app in your agent, and simply ask:
-
-> Turn this into a shop for a pottery called Kiln. Dark green ink, five products, prices in euros.
+- **The analyst runs Python that Claude writes.** It does that on your computer or server, in a locked-down process. [What that means for a public site](analyst/README.md#before-you-put-it-online)
+- **Claude Opus 5.6 is the usual model for the API.** It needs an Anthropic account that keeps data for 30 days. If a safety check declines a question, another Claude model answers it.
+- **Claude Code has been tried with a live account.** The API has only been tested against a stand-in that answers like it. If it gives you trouble, please open an issue.
 
 ## Check your changes
 
@@ -83,7 +87,7 @@ npm run check:brand
 npm run build
 ```
 
-None of these needs a key. GitHub runs them for every push, on Node.js 22 and 26.
+None of these asks Claude anything. GitHub runs them for every push.
 
 ## Licence
 

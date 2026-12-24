@@ -5,7 +5,7 @@
  * This file has been changed from its original version.
  */
 
-/** Finds the report, the pictures and the tables in what the agent left behind. */
+/** Finds the report, the pictures and the tables in what the analysis left behind. */
 
 import path from 'node:path';
 import { isNumeric, parseCsv } from '../lib/csv';
@@ -44,21 +44,6 @@ export function readWorkspace(files: Map<string, Buffer>, visitorsFiles: string[
   return workspace;
 }
 
-/** The last report that the agent wrote out in its answer, as a block of JSON. */
-export function reportInText(text: string): AnalysisReport | null {
-  const blocks = [...text.matchAll(/```json\s*\n([\s\S]*?)\n\s*```/g)].reverse();
-  for (const [, block] of blocks) {
-    try {
-      const parsed: unknown = JSON.parse(block);
-      const report = readReport(Array.isArray(parsed) ? parsed.at(-1) : parsed);
-      if (report) return report;
-    } catch {
-      // Not valid JSON, so not the report.
-    }
-  }
-  return null;
-}
-
 /** Adds the address of each picture, and any picture that the report forgot to mention. */
 export function addPictures(report: AnalysisReport, addresses: Map<string, string>): AnalysisReport {
   const mentioned = new Set(report.charts.map((chart) => path.posix.basename(chart.file)));
@@ -90,7 +75,7 @@ function readTable(name: string, csv: string): ReportTable {
   };
 }
 
-/** A plain report for when the agent did the work but never wrote it up. Null if there is nothing to show. */
+/** A plain report for when Claude did the work but never wrote it up. Null if there is nothing to show. */
 export function fallbackReport(workspace: Workspace, said: { question: string; datasetName: string; text: string }): AnalysisReport | null {
   const { results, pictures } = workspace;
   const words = said.text.replace(/```[\s\S]*?```/g, '').trim();
@@ -102,7 +87,7 @@ export function fallbackReport(workspace: Workspace, said: { question: string; d
     executive_summary:
       words.length > 500
         ? `${words.slice(0, 500).replace(/\s+\S*$/, '')}…`
-        : words || 'The analysis ran, but the agent did not write a summary. These are the tables and charts it made.',
+        : words || 'The analysis ran, but Claude did not write a summary. These are the tables and charts it made.',
     insights: [],
     charts: [],
     tables: [...results].map(([name, csv]) => readTable(name, csv)).filter((table) => table.columns.length),

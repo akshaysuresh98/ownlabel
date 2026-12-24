@@ -16,7 +16,7 @@ export interface AnalyzeRequest {
   datasetName: string;
   /** The page's own id for this run, used to cancel it. */
   runId?: string;
-  /** Set for a follow-up question, which continues in the same sandbox. */
+  /** Set for a follow-up question, which goes on in the same workspace. */
   environmentId?: string;
   inlineFiles: { name: string; content: string }[];
   cloudFiles: { name: string; ref: GcsObjectRef }[];
@@ -38,7 +38,7 @@ export function readAnalyzeRequest(body: any, clientId: string | null, allowedBu
 
   const datasetName = typeof body.datasetName === 'string' && body.datasetName.trim() ? body.datasetName.trim().slice(0, 200) : 'Dataset';
   const request: AnalyzeRequest = { question, datasetName, runId, environmentId: environmentId || undefined, inlineFiles: [], cloudFiles: [] };
-  if (request.environmentId) return request; // Its files are already in the sandbox.
+  if (request.environmentId) return request; // Its files are in the workspace already.
 
   const files = (Array.isArray(body.files) ? body.files : []).filter(
     (file: any) => typeof file?.name === 'string' && [file.content, file.gsUri].some((value) => typeof value === 'string' && value.trim()),
@@ -65,7 +65,7 @@ export function readAnalyzeRequest(body: any, clientId: string | null, allowedBu
   return request;
 }
 
-/** Names that are safe in the sandbox, all different, and all ending in the ".csv" that the agent looks for. */
+/** Names that are safe in the workspace, all different, and all ending in the ".csv" that start.py looks for. */
 export function safeFileNames(names: string[]): string[] {
   const taken = new Set<string>();
   return names.map((name) => {

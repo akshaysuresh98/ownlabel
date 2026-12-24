@@ -5,7 +5,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addPictures, fallbackReport, readWorkspace, reportInText } from './workspace';
+import { addPictures, fallbackReport, readWorkspace } from './workspace';
 
 const files = (entries: Record<string, string>) =>
   new Map(Object.entries(entries).map(([name, content]) => [name, Buffer.from(content)]));
@@ -42,19 +42,12 @@ test('without a report, the tables are shown as they are', () => {
   assert.match(report.executive_summary, /did not write a summary/);
 });
 
-test('the words of the agent are used when there are any, without their code', () => {
+test('the words of Claude are used when there are any, without their code', () => {
   const report = fallbackReport(readWorkspace(new Map()), { ...said, text: 'Sales rose.\n```json\n{}\n```' })!;
   assert.equal(report.executive_summary, 'Sales rose.');
   const long = fallbackReport(readWorkspace(new Map()), { ...said, text: 'word '.repeat(200) })!;
   assert.ok(long.executive_summary.length <= 501 && long.executive_summary.endsWith('word…'));
   assert.equal(fallbackReport(readWorkspace(new Map()), said), null);
-});
-
-test('a report written out in the answer is found, skipping other blocks', () => {
-  const block = (json: string) => `\n\`\`\`json\n${json}\n\`\`\`\n`;
-  const text = `First${block('{"title":"Old"}')}then${block('{"title":"New"}')}and${block('{broken')}${block('{"rows":3}')}`;
-  assert.equal(reportInText(text)?.title, 'New');
-  assert.equal(reportInText('No report here.'), null);
 });
 
 test("the visitor's own files are never shown as results", () => {

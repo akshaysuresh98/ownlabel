@@ -16,8 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [store, analyst, report]
+        app: [store, report]
         node: [22, 26]
+        include:
+          # The analyst runs Python in a process without a network, which older versions of Node cannot do.
+          - app: analyst
+            node: 26
     defaults:
       run:
         working-directory: ${{ matrix.app }}
@@ -31,9 +35,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      # The analyst runs Python in a process without a network, which older versions of Node cannot do.
-      - if: matrix.node >= 26
-        run: npm run test:python --if-present
+      - run: npm run test:python --if-present
       - run: npm run check:brand
       - run: npm run check:data --if-present
       - run: npm run build

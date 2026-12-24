@@ -53,7 +53,7 @@ export function PrintReport({ report, question, isPreview }: { report: AnalysisR
   );
 }
 
-/** What the AI wrote. A table in it gets the same care as the others. */
+/** What Claude wrote. A table in it gets the same care as the others. */
 function PaperText({ children }: { children: string }) {
   const plain = (text: string) => plainText(text, () => true);
   return pieces(children).map((piece, i) =>

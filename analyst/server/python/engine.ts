@@ -7,15 +7,16 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { brand } from '../../brand.config';
+import type { PageEvent } from '../../lib/events';
 import type { AnalysisReport } from '../../lib/report';
 import { chartTheme } from '../../lib/theme';
-import type { Ai } from '../ai/choose';
 import { type Result, type Tool, startConversation } from '../ai/conversation';
 import { AiProblem } from '../ai/problems';
 import { readCloudFile } from '../download';
-import type { Engine, Job, Outcome } from '../engine';
+import { settings } from '../env';
 import { loadWorkspace, saveWorkspace } from '../output';
 import { Problem } from '../problems';
+import type { AnalyzeRequest } from '../request';
 import { readWorkspace } from '../workspace';
 import { BASE_PACKAGES, preparePackages } from './packages';
 import { PythonSession, pythonProblem } from './session';
@@ -36,40 +37,57 @@ const TOOL: Tool = {
 const NO_REPORT_YET =
   'There is no report yet, so the reader sees nothing. Finish the work now, and call save_report(title, executive_summary, insights, recommendations) with what you found.';
 
-/** Any AI that can write code, with Python in a locked-down process on this server. */
-export function pythonEngine(ai: Ai): Engine {
-  let running = 0;
-  return {
-    name: ai.name,
-    problem: ai.problem ?? pythonProblem,
-    prepare: () => preparePackages(BASE_PACKAGES),
-    async run(job) {
-      if (running >= MAX_AT_ONCE) throw new Problem('This server is busy with other analyses. Try again in a minute.', 503);
-      running++;
-      const timeUp = AbortSignal.timeout(MAX_MINUTES * 60_000);
-      try {
-        return await run(ai, { ...job, signal: AbortSignal.any([job.signal, timeUp]) });
-      } catch (error) {
-        if (error instanceof AiProblem) throw new Problem(error.message, 502);
-        if (timeUp.aborted && !job.signal.aborted) throw new Problem(`This took longer than ${MAX_MINUTES} minutes, so it was stopped. Ask something narrower.`, 504);
-        throw error;
-      } finally {
-        running--;
-      }
-    },
-  };
+export interface Job extends AnalyzeRequest {
+  signal: AbortSignal;
+  send(event: PageEvent): void;
+  /** Is called with the id of the workspace, which a follow-up question comes back with. */
+  useEnvironment(id: string): void;
 }
 
-async function run(ai: Ai, job: Job): Promise<Outcome> {
+export interface Outcome {
+  /** Everything in the workspace at the end. */
+  files: Map<string, Buffer>;
+  /** What Claude said, without its code. */
+  text: string;
+  isReportSaved: boolean;
+}
+
+const { ai } = settings;
+let running = 0;
+
+/** Claude writes the code, and Python runs it in a locked-down process on this server. */
+export const engine = {
+  name: ai.name,
+  /** What has to be done before it can run. Null when it is ready. */
+  problem: ai.problem ?? pythonProblem,
+  /** Work that can be done before the first question. */
+  prepare: () => preparePackages(BASE_PACKAGES),
+  async run(job: Job): Promise<Outcome> {
+    if (running >= MAX_AT_ONCE) throw new Problem('This server is busy with other analyses. Try again in a minute.', 503);
+    running++;
+    const timeUp = AbortSignal.timeout(MAX_MINUTES * 60_000);
+    try {
+      return await run({ ...job, signal: AbortSignal.any([job.signal, timeUp]) });
+    } catch (error) {
+      if (error instanceof AiProblem) throw new Problem(error.message, 502);
+      if (timeUp.aborted && !job.signal.aborted) throw new Problem(`This took longer than ${MAX_MINUTES} minutes, so it was stopped. Ask something narrower.`, 504);
+      throw error;
+    } finally {
+      running--;
+    }
+  },
+};
+
+async function run(job: Job): Promise<Outcome> {
   const { signal, send } = job;
   const { files, earlier } = job.environmentId ? goBackTo(job.environmentId) : { files: await stageFiles(job), earlier: null };
-  const session = new PythonSession(files, agentFiles(job), readFileSync(path.resolve('server/python/start.py'), 'utf8'));
+  const session = new PythonSession(files, helpers(job), readFileSync(path.resolve('server/python/start.py'), 'utf8'));
   const close = () => session.close();
   signal.addEventListener('abort', close);
   try {
     const firstLook = await session.start();
     let text = '';
-    /** What the AI said each time it had no more code to run. */
+    /** What Claude said each time it had no more code to run. */
     const answers: string[] = [];
     let isNewReply = false;
     const conversation = startConversation({
@@ -93,10 +111,10 @@ async function run(ai: Ai, job: Job): Promise<Outcome> {
 
     /** Runs one piece of code and tells the page. */
     const runCode = async (code: string): Promise<Omit<Result, 'id'>> => {
-      send({ type: 'tool_call', name: TOOL.name, arguments: { code } });
+      send({ type: 'tool_call', code });
       const { output, isError } = await session.run(code);
       const shown = shorten(output);
-      send({ type: 'tool_result', name: TOOL.name, result: shown });
+      send({ type: 'tool_result', result: shown });
       return { output: shown, isError };
     };
 
@@ -104,7 +122,7 @@ async function run(ai: Ai, job: Job): Promise<Outcome> {
     const isReportSaved = () => files.get(REPORT) !== before;
     let calls = 0;
     let wasReminded = false;
-    send({ type: 'info', message: `${capitalize(ai.name)} is working on it` });
+    send({ type: 'info', message: `${ai.name} is working on it` });
     let reply = await ask(promptFor(job, firstLook, earlier));
     while (!isReportSaved()) {
       if (!reply.calls.length) {
@@ -133,7 +151,7 @@ async function run(ai: Ai, job: Job): Promise<Outcome> {
       saveWorkspace(id, files);
       job.useEnvironment(id);
     }
-    return { files, text: answers.join('\n\n').trim() || text, isReportSaved: isReportSaved(), isCutShort: false };
+    return { files, text: answers.join('\n\n').trim() || text, isReportSaved: isReportSaved() };
   } finally {
     signal.removeEventListener('abort', close);
     close();
@@ -155,13 +173,13 @@ async function stageFiles({ inlineFiles, cloudFiles, signal }: Job): Promise<Map
   return files;
 }
 
-/** The scripts that draw the charts and write the report, the same ones that Gemini's agent uses. */
-function agentFiles({ question, datasetName }: Job): Map<string, Buffer> {
-  const scripts = ['skills/visualization/scripts/make_chart.py', 'skills/reporting/scripts/build_report.py'];
+/** What start.py needs to draw the charts and to write the report. */
+function helpers({ question, datasetName }: Job): Map<string, Buffer> {
+  const scripts = ['make_chart.py', 'build_report.py'];
   return new Map([
-    ...scripts.map((file) => [`/.agents/${file}`, readFileSync(path.resolve('agent', file))] as const),
-    ['/.agents/chart_theme.json', Buffer.from(JSON.stringify(chartTheme(brand)))],
-    ['/.agents/request.json', Buffer.from(JSON.stringify({ question, dataset_name: datasetName }))],
+    ...scripts.map((name) => [`/helpers/${name}`, readFileSync(path.resolve('server/python', name))] as const),
+    ['/helpers/chart_theme.json', Buffer.from(JSON.stringify(chartTheme(brand)))],
+    ['/helpers/request.json', Buffer.from(JSON.stringify({ question, dataset_name: datasetName }))],
   ]);
 }
 
@@ -187,5 +205,3 @@ export function shorten(output: string): string {
   const end = output.slice(-MAX_SHOWN / 3);
   return `${output.slice(0, (MAX_SHOWN * 2) / 3)}\n\n[${output.length - MAX_SHOWN} characters left out. Print less.]\n\n${end}`.trimEnd();
 }
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);

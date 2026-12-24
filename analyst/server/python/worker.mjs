@@ -4,7 +4,7 @@
  */
 
 /**
- * Runs the AI's Python code in a process of its own.
+ * Runs Claude's Python code in a process of its own.
  *
  * SECURITY: the code comes from a model and the visitor influences it, so this
  * process can reach nothing. session.ts starts it without any environment
@@ -90,7 +90,7 @@ function takeChanges() {
   };
 }
 
-/** Leaves out the steps inside Pyodide, which say nothing about the AI's own code. */
+/** Leaves out the steps inside Pyodide, which say nothing about Claude's own code. */
 function readError(error) {
   const text = String(error?.message ?? error).trimEnd();
   const own = text.indexOf('  File "<exec>"');

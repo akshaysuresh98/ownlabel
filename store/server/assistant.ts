@@ -5,7 +5,6 @@
  * This file has been changed from its original version.
  */
 
-import { GoogleGenAI } from '@google/genai';
 import { brand } from '../brand.config';
 import { PRODUCTS, fullName } from '../content/catalog';
 import { formatMoney } from '../lib/format';
@@ -14,25 +13,15 @@ import { type Message, startConversation } from './ai/conversation';
 
 export const LIMITS = { messageLength: 1000, historyTurns: 20 };
 
-/** Answers a shopper with the AI that this server is set up for. */
+/** Answers a shopper. */
 export async function answer(ai: Ai, history: Message[], message: string, signal: AbortSignal): Promise<string> {
-  const instructions = assistantInstructions();
-  if (ai.kind !== 'gemini') {
-    const reply = await startConversation({ ai, instructions, history, effort: 'low', signal }).send(message);
-    return reply.text;
-  }
-  const chat = new GoogleGenAI({ apiKey: ai.key }).chats.create({
-    model: ai.model || 'gemini-3.5-flash-lite',
-    config: { systemInstruction: instructions, abortSignal: signal },
-    history: history.map(({ role, text }) => ({ role: role === 'user' ? 'user' : 'model', parts: [{ text }] })),
-  });
-  const reply = await chat.sendMessage({ message });
-  return reply.text ?? '';
+  const reply = await startConversation({ ai, instructions: assistantInstructions(), history, effort: 'low', signal }).send(message);
+  return reply.text;
 }
 
 /**
  * The instructions are written here, on the server. The browser only sends the
- * conversation, so nobody can use the shop's AI for something else.
+ * conversation, so nobody can use the shop's assistant for something else.
  */
 export function assistantInstructions(): string {
   const products = PRODUCTS.map(

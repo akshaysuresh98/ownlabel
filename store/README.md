@@ -11,21 +11,23 @@ A shop front without a brand. Every product is a box on a shelf, drawn in your c
 - A home page with the shelf, a range that visitors can filter, a section about the materials, and a journal
 - A page for each product, where the box turns around to show what is inside, what it is made of and how to use it
 - A cart that is still there on the next visit
-- An assistant that knows your products and answers with the AI of your choice
+- An assistant that knows your products, with Claude behind it
 - A newsletter form that sends addresses to a service of yours
 
 There is no payment yet. The checkout is a finished layout with its fields switched off, ready for you to connect to a payment provider in `src/pages/CheckoutPage.tsx`.
 
 ## Start
 
-You need [Node.js](https://nodejs.org) 22 or later.
+Ask Claude Code to install this app. It finds the steps in `CLAUDE.md`, and also becomes the shop's assistant, without a key.
+
+To do it by hand, you need [Node.js](https://nodejs.org) 22 or later.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Everything except the assistant works without a key.
+Open http://localhost:3000. Everything except the assistant works right away.
 
 ## Make it yours
 
@@ -43,11 +45,14 @@ Open http://localhost:3000. Everything except the assistant works without a key.
 
 After changing colours, run `npm run check:brand`. It tells you if any text would be hard to read.
 
-A coding agent can do this for you. It finds its instructions in `AGENTS.md`.
+Claude Code can do all of this for you.
 
 ## The assistant
 
-Copy `.env.example` to `.env.local` and fill in one of the choices in it: Gemini, Claude, OpenAI, Grok, a local model, any service with the Chat Completions API, or a coding agent on your computer. When the server starts, it says which AI it uses.
+Copy `.env.example` to `.env.local` and fill in one of the two choices in it. Run `npm run check:ai` to see if Claude answers, and restart the server.
+
+- **Claude Code on your computer** answers with the account that it is signed in to. That is for your own use, so the shop then opens only on your computer.
+- **Claude's API** needs a key, and you pay for each answer. Take it for a shop that has customers.
 
 With each question, the assistant gets your product list and the voice that you describe in `brand.config.ts`. A visitor can ask 20 questions a minute. To do without it, set `assistant.enabled` to `false`.
 
@@ -59,7 +64,7 @@ npm run build
 npm start
 ```
 
-This runs on any host with Node.js. Give the host your AI key as an environment variable, and keep it out of the code. `PORT` sets the port. Behind a proxy, which most hosts have, set `TRUST_PROXY=1`, so that the limit for questions counts each visitor and not the proxy.
+This runs on any host with Node.js. Give the host your `ANTHROPIC_API_KEY` as an environment variable, and keep it out of the code. `PORT` sets the port. Behind a proxy, which most hosts have, set `TRUST_PROXY=1`, so that the limit for questions counts each visitor and not the proxy.
 
 Without the assistant, the shop needs no server at all. Build it, and put `dist/client` on any host for static files. The host has to answer unknown addresses with `index.html`.
 
@@ -70,8 +75,9 @@ Without the assistant, the shop needs no server at all. Build it, and put `dist/
 | `npm run dev` | Runs the shop and shows your changes right away |
 | `npm run build` | Builds the pages and the server into `dist/` |
 | `npm start` | Runs what was built |
+| `npm run check:ai` | Asks the assistant one question, to see if Claude answers |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Runs the tests, without a key or a network |
+| `npm test` | Runs the tests, without Claude or a network |
 | `npm run check:brand` | Checks that all text is readable in your colours |
 
 Licence: [Apache-2.0](LICENSE)

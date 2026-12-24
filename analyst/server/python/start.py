@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Runs each time Python starts, before the AI's own code.
+"""Runs each time Python starts, before Claude's own code.
 
-It defines the functions that the AI can call and prints a first look at the
-data, so that the AI does not have to spend its first call on that.
+It defines the functions that Claude can call and prints a first look at the
+data, so that Claude does not have to spend its first call on that.
 """
 
 import glob as _glob
@@ -18,9 +18,7 @@ import pandas as pd
 # Wide enough that printed tables are not broken up.
 pd.set_option("display.width", 200, "display.max_columns", 30, "display.max_rows", 40)
 
-_AGENT = "/.agents"
-_CHART_SCRIPT = f"{_AGENT}/skills/visualization/scripts/make_chart.py"
-_REPORT_SCRIPT = f"{_AGENT}/skills/reporting/scripts/build_report.py"
+_HELPERS = "/helpers"
 
 
 # There is no shell. Without these, calling one would end the whole session.
@@ -37,7 +35,7 @@ for _name in ("run", "call", "check_call", "check_output", "getoutput", "getstat
 
 
 def _script(path, *args):
-    """Runs one of the agent's scripts as if it was started from a command line."""
+    """Runs one of the helpers as if it was started from a command line."""
     saved = _sys.argv
     _sys.argv = [path, *args]
     try:
@@ -88,12 +86,12 @@ def make_chart(data, type, x=None, y=None, title="", file=None, top=None, xlabel
         raise ValueError(f"There is no column {missing[0]!r}. The columns are: {', '.join(map(str, table.columns))}")
     options = {"--x": x, "--y": ",".join(columns), "--title": title, "--xlabel": xlabel, "--ylabel": ylabel, "--top": top}
     given = [part for option, value in options.items() if value for part in (option, str(value))]
-    _script(_CHART_SCRIPT, "--workspace", ".", "--data", source, "--type", type, "--output", f"charts/{name}.png", *given)
+    _script(f"{_HELPERS}/make_chart.py", "--workspace", ".", "--data", source, "--type", type, "--output", f"charts/{name}.png", *given)
 
 
 def save_report(title, executive_summary, insights, recommendations):
     """Writes the report from these findings and everything saved so far. This ends the work."""
-    with open(f"{_AGENT}/request.json", encoding="utf-8") as f:
+    with open(f"{_HELPERS}/request.json", encoding="utf-8") as f:
         request = _json.load(f)
     findings = {
         "title": title,
@@ -103,7 +101,7 @@ def save_report(title, executive_summary, insights, recommendations):
     }
     with open("data/findings.json", "w", encoding="utf-8") as f:
         _json.dump(findings, f, default=str)
-    _script(_REPORT_SCRIPT, "--workspace", ".", "--question", request["question"], "--dataset-name", request["dataset_name"])
+    _script(f"{_HELPERS}/build_report.py", "--workspace", ".", "--question", request["question"], "--dataset-name", request["dataset_name"])
 
 
 # A first look at the data -------------------------------------------------------
