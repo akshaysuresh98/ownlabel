@@ -24,6 +24,12 @@ Then tell Claude what the app should become:
 
 > Turn this into a shop for a pottery called Kiln. Dark green ink, five products, prices in euros.
 
+![A shop named Kiln. A mug, a bowl, a plate, a vase and a teapot stand on a shelf as coloured boxes, with prices in euros.](docs/kiln.png)
+
+This is what Claude Code made of it in about five minutes, drawings included. A second sentence corrected the vase. The pots and prices are made up, and Claude says so in its answer.
+
+For the report, you could write:
+
 > The answers to our survey are in survey.csv. Turn them into the report, with our name and our orange.
 
 Each app has a `CLAUDE.md` that says how to set it up, what to change for a new brand, and which checks to run. Claude Code reads it by itself.
