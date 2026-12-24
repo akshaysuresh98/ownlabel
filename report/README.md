@@ -37,7 +37,8 @@ Open http://localhost:5173.
 | Every number | `content/data.ts` |
 
 - The first theme in `brand.config.ts` is the one that readers see first. With only one theme, the button for colours goes away.
-- To leave out a section or to move it, change the list named `order` in `content/report.ts`. The numbers, the bar at the top and the directory follow.
+- To leave out a section or to move it, change the list named `order` in `content/report.ts`. The numbers, the bar at the top and the directory follow. A section that you left out needs no data, so its lists in `content/data.ts` can be empty.
+- If your survey was held only once, empty the list named `adoption`. The wall of squares then shows no years.
 - Each headline says what its chart shows, so change the two together.
 - Once the numbers are real, set `notice` in `content/report.ts` to `null`, and change `source` and the footer.
 - A logo goes into a folder named `public/`. It becomes part of the HTML file.

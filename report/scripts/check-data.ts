@@ -3,10 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/** Looks for slips in content/data.ts: numbers that don't add up, or lists that don't fit together. */
+/**
+ * Looks for slips in content/data.ts: numbers that don't add up, or lists that don't fit together.
+ * It only looks at the sections that are in the report.
+ */
 
 import * as data from '../content/data.ts';
-import { spend } from '../content/report.ts';
+import { type SectionName, order, spend } from '../content/report.ts';
 import { sum } from '../lib/stats.ts';
 
 const problems: string[] = [];
@@ -24,6 +27,16 @@ const rises = (where: string, values: number[]) =>
   check(values.every((value, i) => i === 0 || value >= values[i - 1]), `${where}: not in order of time`);
 const differ = (where: string, names: string[]) =>
   check(new Set(names).size === names.length, `${where}: a name is used twice`);
+const shares = (where: string, values: number[]) =>
+  check(values.every((share) => share >= 0 && share <= 100), `${where}: a share is below 0 or above 100`);
+const divides = (where: string, { parts, groups }: data.Divided) => {
+  for (const { name, values } of groups) {
+    adds(`${where}, ${name}`, values);
+    fits(`${where}, ${name}`, values, parts);
+  }
+};
+
+const isShown = (name: SectionName) => order.includes(name);
 
 // 1 Overview
 const { region, size, type, perSquare } = data.wall;
@@ -38,56 +51,81 @@ for (const [view, groups] of Object.entries({ region, size, type })) {
 }
 check(everyone / perSquare <= 1500, `Wall: ${Math.round(everyone / perSquare)} squares are too many. Raise perSquare.`);
 
-// 2 Who answered, 4 Budgets, 8 Trust, 10 Outlook
-adds('Roles', data.roles.map((role) => role.share));
-adds('Outlook', data.outlook.map((plan) => plan.share));
-fits('Hours saved', data.hoursSaved, region);
-for (const [name, { parts, groups }] of Object.entries({ Budgets: data.budgets, Trust: data.trust })) {
-  for (const group of groups) {
-    adds(`${name}, ${group.name}`, group.values);
-    fits(`${name}, ${group.name}`, group.values, parts);
+// 2 Who answered
+if (isShown('answered')) {
+  adds('Roles', data.roles.map((role) => role.share));
+  fits('Hours saved', data.hoursSaved, region);
+}
+
+// 3 Priorities
+if (isShown('priority')) shares('Priorities', data.priorities.items.flatMap((item) => [item.from, item.to]));
+
+// 4 Budgets
+if (isShown('budget')) divides('Budgets', data.budgets);
+
+// 5 Adoption. The wall shows these years too, so they have to be right even when this section is left out.
+const { adoption, milestones } = data;
+if (adoption.length) {
+  const last = adoption[adoption.length - 1];
+  const share = Math.round((filled / everyone) * 100);
+  rises('Adoption', adoption.map((point) => point.year));
+  check(
+    Math.round(last.value) === share,
+    `Adoption ends at ${last.value}%, but ${share}% of the wall is filled. If your survey was held only once, empty the list.`,
+  );
+}
+if (isShown('adopting')) {
+  check(adoption.length > 1, 'Adoption: the line needs two years or more');
+  rises('Milestones', milestones.map((stop) => stop.at));
+  for (const { at, title } of milestones) {
+    const isInside = adoption.length > 0 && at >= adoption[0].year && at <= adoption[adoption.length - 1].year;
+    check(isInside, `Milestone "${title}": ${at.toFixed(1)} is outside the years of the chart`);
   }
 }
-check(data.trust.parts.length === 3, 'Trust: the hundred squares have three patterns, so there must be three parts');
-for (const { text, values } of data.opinions.items) {
-  adds(`Opinions, "${text}"`, values);
-  fits(`Opinions, "${text}"`, values, data.opinions.scale);
-}
-
-// 5 Adoption
-const last = data.adoption[data.adoption.length - 1];
-rises('Adoption', data.adoption.map((point) => point.year));
-rises('Milestones', data.milestones.map((stop) => stop.at));
-for (const { at, title } of data.milestones) {
-  check(at >= data.adoption[0].year && at <= last.year, `Milestone "${title}": ${at.toFixed(1)} is outside the years of the chart`);
-}
-check(
-  Math.round((filled / everyone) * 100) === Math.round(last.value),
-  `Adoption ends at ${last.value}%, but ${Math.round((filled / everyone) * 100)}% of the wall is filled`,
-);
 
 // 6 Spending
-const { series, years } = data.spending;
-check(series.length <= 4, `Spending: ${series.length} series, but the themes have colours for 4`);
-for (const { year, values } of years) fits(`Spending, ${year}`, values, series);
-for (const step of spend.steps) {
-  check(step.series.every((i) => i in series), `Spending, step "${step.title}": points to a series that isn't there`);
+if (isShown('spend')) {
+  const { series, years } = data.spending;
+  check(series.length <= 4, `Spending: ${series.length} series, but the themes have colours for 4`);
+  for (const { year, values } of years) fits(`Spending, ${year}`, values, series);
+  for (const step of spend.steps) {
+    check(step.series.every((i) => i in series), `Spending, step "${step.title}": points to a series that isn't there`);
+  }
 }
 
-// 3 Priorities, 7 Old ways, 9 Costs, 10 Markets
-const shares = [
-  ...data.priorities.items.flatMap((item) => [item.from, item.to]),
-  ...data.habits.rows.flatMap((row) => row.values),
-  ...data.markets.flatMap((market) => [market.policy, ...market.trend]),
-];
-check(shares.every((share) => share >= 0 && share <= 100), 'A share is below 0 or above 100');
-for (const { name, values } of data.habits.rows) fits(`Old ways, ${name}`, values, data.habits.columns);
-for (const { name, points } of data.costs) check(points.length > 0, `Costs, ${name}: has no marks`);
-for (const { name, trend, region: place } of data.markets) {
-  fits(`Markets, ${name}`, trend, data.marketYears);
-  check(region.some((group) => group.name === place), `Markets, ${name}: "${place}" is not a region in the wall`);
+// 7 Old ways
+if (isShown('habit')) {
+  for (const { name, values } of data.habits.rows) {
+    shares(`Old ways, ${name}`, values);
+    fits(`Old ways, ${name}`, values, data.habits.columns);
+  }
 }
-differ('Markets', data.markets.map((market) => market.name));
+
+// 8 Trust
+if (isShown('trusting')) {
+  divides('Trust', data.trust);
+  check(data.trust.parts.length === 3, 'Trust: the hundred squares have three patterns, so there must be three parts');
+  for (const { text, values } of data.opinions.items) {
+    adds(`Opinions, "${text}"`, values);
+    fits(`Opinions, "${text}"`, values, data.opinions.scale);
+  }
+}
+
+// 9 Costs
+if (isShown('costing')) {
+  for (const { name, points } of data.costs) check(points.length > 0, `Costs, ${name}: has no marks`);
+}
+
+// 10 Outlook
+if (isShown('looking')) {
+  adds('Outlook', data.outlook.map((plan) => plan.share));
+  for (const { name, policy, trend, region: place } of data.markets) {
+    shares(`Markets, ${name}`, [policy, ...trend]);
+    fits(`Markets, ${name}`, trend, data.marketYears);
+    check(region.some((group) => group.name === place), `Markets, ${name}: "${place}" is not a region in the wall`);
+  }
+  differ('Markets', data.markets.map((market) => market.name));
+}
 
 if (problems.length) {
   for (const problem of problems) console.log(`FAIL  ${problem}`);

@@ -18,7 +18,7 @@ export function mountSpending() {
   let mode: Mode = 'amount';
 
   const redraw = () => {
-    const { scale, years } = columns(on, mode);
+    const { scale, years } = columns(spending, on, mode);
     scaleLines.replaceChildren(...scale.map(({ place, label }) => el('i', { style: `bottom:${place}%` }, el('span', {}, label))));
     bars.forEach((bar, i) => {
       const { height, heights, says, total } = years[i];

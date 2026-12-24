@@ -121,6 +121,8 @@ export function mountWall() {
 
   /** Two small signs above the wall: where the squares ended in the first year, and where they end now. */
   const years = (end: number, step: number) => {
+    // A survey that was held once has no years to compare.
+    if (adoption.length < 2) return [];
     const [first, last] = [adoption[0], adoption[adoption.length - 1]];
     const sign = (place: number, { year, value }: (typeof adoption)[number], look: string) =>
       el('span', { class: `wall-year ${look}`, style: `left:${place * step}px` }, `${year} `, el('b', {}, percent(value)));

@@ -85,7 +85,7 @@ export function regionTable(): Html {
 
 export function spendingColumns(): Html {
   const { series } = data.spending;
-  const { scale, years } = columns(series.map((_, i) => i), 'amount');
+  const { scale, years } = columns(data.spending, series.map((_, i) => i), 'amount');
   const [first] = spend.steps;
 
   return html`<div class="columns" id="spending-chart">

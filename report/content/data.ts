@@ -9,6 +9,8 @@
  * After changing them, run `npm run check:data`. It finds shares that don't add
  * up to 100, groups that don't add up to the total, and other slips.
  * Shares, totals and yearly changes that can be worked out aren't stored here.
+ *
+ * A section that isn't in the report doesn't need numbers, so its lists can be empty.
  */
 
 export interface Group {
@@ -18,12 +20,30 @@ export interface Group {
   yes: number;
 }
 
+/** A name and its share in percent. */
+export interface Share {
+  name: string;
+  share: number;
+}
+
+/** Groups that are divided into the same parts. The values are shares in percent. */
+export interface Divided {
+  parts: string[];
+  groups: { name: string; values: number[] }[];
+}
+
 export interface Milestone {
   /** Where it is on the time line: 2023.5 is the middle of 2023. */
   at: number;
   date: string;
   title: string;
   text: string;
+}
+
+/** Each year has one value for each series. */
+export interface Spending {
+  series: string[];
+  years: { year: string; values: number[]; estimate?: boolean }[];
 }
 
 export interface Market {
@@ -65,7 +85,7 @@ export const wall: { perSquare: number; region: Group[]; size: Group[]; type: Gr
 };
 
 /** 2 Who answered. Shares in percent. */
-export const roles = [
+export const roles: Share[] = [
   { name: 'Leadership', share: 34 },
   { name: 'Operations', share: 27 },
   { name: 'Strategy', share: 21 },
@@ -74,10 +94,10 @@ export const roles = [
 ];
 
 /** Hours saved each week, for the regions in the wall above and in the same order. */
-export const hoursSaved = [42, 37.5, 28.4, 12.9];
+export const hoursSaved: number[] = [42, 37.5, 28.4, 12.9];
 
 /** 3 Priorities. Shares in percent. */
-export const priorities = {
+export const priorities: { from: string; to: string; items: { name: string; from: number; to: number }[] } = {
   from: '2024',
   to: '2026',
   items: [
@@ -93,7 +113,7 @@ export const priorities = {
 };
 
 /** 4 Budgets. Shares in percent. The first group is compared with the others. */
-export const budgets = {
+export const budgets: Divided = {
   parts: ['More', 'The same', 'Less'],
   groups: [
     { name: 'All regions', values: [18, 58, 24] },
@@ -104,8 +124,12 @@ export const budgets = {
   ],
 };
 
-/** 5 Adoption. Shares in percent. The wall of squares also plays these years when the page opens. */
-export const adoption = [
+/**
+ * 5 Adoption. Shares in percent. The wall of squares also shows the first and the
+ * last year, and plays them all when the page opens. Leave the list empty if your
+ * survey was held only once.
+ */
+export const adoption: { year: number; value: number }[] = [
   { year: 2021, value: 23 },
   { year: 2022, value: 29 },
   { year: 2023, value: 38 },
@@ -160,7 +184,7 @@ export const milestones: Milestone[] = [
 ];
 
 /** 6 Spending. In billion US dollars, one value for each series. */
-export const spending: { series: string[]; years: { year: string; values: number[]; estimate?: boolean }[] } = {
+export const spending: Spending = {
   series: ['Core platforms', 'Cloud infrastructure', 'Analytics tools', 'AI workflows'],
   years: [
     { year: '2019', values: [112, 64, 38, 0] },
@@ -175,7 +199,7 @@ export const spending: { series: string[]; years: { year: string; values: number
 };
 
 /** 7 Old ways. Shares in percent. The last column is the average that the others are compared with. */
-export const habits = {
+export const habits: { columns: string[]; rows: { name: string; values: number[] }[] } = {
   columns: ['Europe', 'Asia-Pacific', 'Americas', 'Middle East & Africa', 'All regions'],
   rows: [
     { name: 'Legacy infrastructure', values: [88, 61, 72, 44, 71] },
@@ -192,7 +216,7 @@ export const habits = {
 };
 
 /** 8 Trust. Of every 100 data sets. */
-export const trust = {
+export const trust: Divided = {
   parts: ['Verified', 'Estimated', 'Not checked'],
   groups: [
     { name: 'All sizes', values: [23, 41, 36] },
@@ -203,7 +227,7 @@ export const trust = {
 };
 
 /** Shares in percent, from strongly disagree to strongly agree. */
-export const opinions = {
+export const opinions: { scale: string[]; items: { text: string; values: number[] }[] } = {
   scale: ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'],
   items: [
     { text: 'Charts make complex data easier to understand', values: [4, 9, 17, 41, 29] },
@@ -224,13 +248,13 @@ export const costs: { name: string; shape: Shape; points: [number, number][] }[]
 ];
 
 /** 10 Outlook. Shares in percent. */
-export const outlook = [
+export const outlook: Share[] = [
   { name: 'Do more', share: 41 },
   { name: 'Keep as it is', share: 47 },
   { name: 'Cut back', share: 12 },
 ];
 
-export const marketYears = ['2021', '2022', '2023', '2024', '2025', '2026'];
+export const marketYears: string[] = ['2021', '2022', '2023', '2024', '2025', '2026'];
 
 export const markets: Market[] = [
   { name: 'United Kingdom', region: 'Europe', count: 31, policy: 84, gain: 14, trend: [6.2, 8.9, 11.8, 14.6, 16.3, 21.4] },

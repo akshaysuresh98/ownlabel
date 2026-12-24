@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { spending } from '../content/data.ts';
+import type { Spending } from '../content/data.ts';
 import { spend } from '../content/report.ts';
 import { number, percent, signed } from './format.ts';
 import { sum, ticks } from './stats.ts';
@@ -11,8 +11,7 @@ import { sum, ticks } from './stats.ts';
 export type Mode = 'amount' | 'share';
 
 /** What the spending chart shows when these series are on. Heights are in percent of the whole chart. */
-export function columns(on: number[], mode: Mode) {
-  const { series, years } = spending;
+export function columns({ series, years }: Spending, on: number[], mode: Mode) {
   const totals = years.map(({ values }) => sum(on.map((i) => values[i])));
   const scale = mode === 'share' ? [0, 25, 50, 75, 100] : ticks(Math.max(...totals));
   const top = scale[scale.length - 1];

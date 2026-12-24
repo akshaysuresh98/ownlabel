@@ -31,7 +31,7 @@ Run the last five before you say that a change is done.
 1. Put the name, colour themes, typefaces, language and footer into `brand.config.ts`. The comments there explain each value. The first theme is the default.
 2. Put the numbers into `content/data.ts`, and run `npm run check:data`. It finds shares that don't add up and lists that don't fit together.
 3. Put the words into `content/report.ts`. Each headline says what its chart shows, so check it against the numbers.
-4. Change `order` in `content/report.ts` to leave out sections or to move them.
+4. Change `order` in `content/report.ts` to leave out sections or to move them. Use the sections whose charts fit the questions, whatever they are called in the sample, and give them new names and words. Empty the lists of a section that you left out. Empty `adoption` too if the survey was held only once, because the wall at the top shows those years.
 5. When the numbers are real, set `notice` to `null`, and change `source` and the footer.
 6. Run `npm run check:brand`, and change the colours until it passes. Never loosen the check.
 7. Look at the report at 1440, 768 and 390 pixels wide, in each theme. Print it too.
