@@ -11,6 +11,9 @@ import type { ArtName } from '../../content/catalog';
  * Flat drawings made only from the brand's own colours. Each one is centred in a
  * 200 by 200 square. Straps, cords and light beams run far past the edge on
  * purpose, so they reach the side of whatever they are placed in.
+ *
+ * The words are above the square, at the left. So only thin or pale things reach
+ * up there, and a line through the middle needs a box twice as wide as its word.
  */
 const DRAWINGS: Record<ArtName, ReactNode> = {
   headphones: (

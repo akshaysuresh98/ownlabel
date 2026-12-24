@@ -8,7 +8,7 @@ When someone asks you to install, start or build this app, do these steps for th
 
 1. Check that `node --version` is 22.18 or later.
 2. Run `npm install`. It uses the internet, so if you work in a sandbox, ask to run it outside.
-3. Run `npm run dev` in the background and leave it running. Check that the page answers, and give them the address.
+3. Run `npm run dev` in the background and leave it running. Check that the page answers, and give them the address. Tell them how to start it again another day: with `npm run dev` in this folder, or by asking you.
 
 The finished report works without you. You are the one who turns their results into it, so ask for the results, and go on with "Making it someone's own". If you work in the cloud, they can't open what you started. Give them the built file, `dist/index.html`, instead.
 

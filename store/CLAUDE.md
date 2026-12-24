@@ -10,7 +10,7 @@ When someone asks you to install, start or build this app, do these steps for th
 2. Run `npm install`.
 3. Connect the shop to yourself: write the line `AI_PROVIDER=claude-code` into a new file named `.env.local`. If they gave you an API key, take the line for it from `.env.example` instead. If there is a `.env.local` already, keep what is in it.
 4. Run `npm run check:ai`. It asks you a question about the products, and prints your answer or what is wrong.
-5. Run `npm run dev` in the background and leave it running. Check that the page answers, and give them the address.
+5. Run `npm run dev` in the background and leave it running. Check that the page answers, and give them the address. Tell them how to start it again another day: with `npm run dev` in this folder, or by asking you.
 
 Good to know:
 
@@ -43,7 +43,7 @@ Run the last four before you say that a change is done. None of them asks Claude
 5. Look at the shop at 1440, 768 and 390 pixels wide.
 6. Search for words of the sample that are still there.
 
-Ask for a name, prices or facts that you don't have. Don't make up numbers, reviews or claims for a real business.
+Don't stop when a fact is missing. Make up products, prices and texts that fit what they said, so that they can see their shop. Keep `checkoutNote` in `brand.config.ts`, which says that it is a sample. In your answer, list what is made up and ask for the real facts. Never make up reviews, awards, or anything about safety or health, such as "contains no lead".
 
 - **Other products:** use `photo` for a picture, or add a drawing to `src/art/ProductArt.tsx` and its name to `ArtName` in `content/catalog.ts`. For other categories, change `Category` there.
 - **Another language:** `locale` in `brand.config.ts` sets how prices and dates are written. The words on buttons and forms are in `src/`.

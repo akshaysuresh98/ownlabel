@@ -10,7 +10,7 @@ When someone asks you to install, start or build this app, do these steps for th
 2. Run `npm install`.
 3. Connect the app to yourself: write the line `AI_PROVIDER=claude-code` into a new file named `.env.local`. If they gave you an API key, take the line for it from `.env.example` instead. If there is a `.env.local` already, keep what is in it.
 4. Run `npm run check:ai`. It gives you one small analysis to do, and prints your answer or what is wrong. That takes a minute or two, and longer the first time, when it downloads Python packages (17 MB).
-5. Run `npm run dev` in the background and leave it running. Check that the page answers, and give them the address.
+5. Run `npm run dev` in the background and leave it running. Check that the page answers, and give them the address. Tell them how to start it again another day: with `npm run dev` in this folder, or by asking you.
 
 Good to know:
 
@@ -44,7 +44,7 @@ Run the last five before you say that a change is done. None of them asks Claude
 5. Open `http://localhost:3000/?example` at 1440, 768 and 390 pixels wide. Print it, and save it as a PDF.
 6. Search for words of the sample that are still there.
 
-Ask for a name or facts that you don't have. Don't make up numbers or claims for a real business.
+Don't stop when a fact is missing. Use values that fit what they said, so that they can see their app. In your answer, list what is made up and ask for the real facts. Never make up claims about a real business.
 
 - **Another language:** `locale` in `brand.config.ts` sets how numbers and dates are written. The words on buttons and forms are in `src/`. To get answers in that language, say so in `server/python/instructions.md`.
 - **Another typeface:** change `brand.config.ts` and the imports in `src/main.tsx` and `src/lib/pdf.ts`.
