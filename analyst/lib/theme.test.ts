@@ -33,3 +33,10 @@ test('a dark brand prints dark on white, and everything can be read', () => {
   for (const color of onPaper(dark).theme.charts) assert.ok(contrast(color, '#FFFFFF') >= 3, color);
   assert.ok(themeCss(dark).includes('.name-logo{'));
 });
+
+test('an ink that is easy to read also has a quiet tone that is easy to read', () => {
+  for (const ink of ['#2E7D32', '#C2410C', '#4A5568', '#000000']) {
+    const colors = themeColors(withTheme({ ink, paper: '#FFFFFF', band: '#F4F7F5' }));
+    for (const back of ['paper', 'band']) assert.ok(contrast(colors.muted, colors[back]) >= 4.5, `${colors.muted}, from ${ink}, on the ${back}`);
+  }
+});

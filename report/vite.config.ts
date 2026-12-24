@@ -108,6 +108,5 @@ function oneFile(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [writePage(), oneFile()],
-  server: { port: 3000 },
   build: { assetsInlineLimit: () => true, modulePreload: false, cssCodeSplit: false },
 });

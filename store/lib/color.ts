@@ -38,6 +38,18 @@ export function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
+/**
+ * A quieter tone of a text colour. It keeps only this share of the colour, and takes the
+ * rest from the paper. If that is too faint to read on any of the backgrounds, it keeps more.
+ */
+export function quieter(color: string, paper: string, share: number, backgrounds = [paper], wanted = 4.5): string {
+  for (let kept = share; kept < 1; kept += 0.01) {
+    const tone = mix(color, paper, kept);
+    if (backgrounds.every((background) => contrast(tone, background) >= wanted)) return tone;
+  }
+  return color;
+}
+
 /** Whichever of the candidates is easiest to read on the background. */
 export function readableOn(background: string, candidates: string[]): string {
   return candidates.reduce((best, next) =>

@@ -48,3 +48,13 @@ test('every theme has the same colours, and the first one is the default', () =>
   assert.ok(css.includes(`:root{--sign:${brand.themes[0].sign}`));
   for (const theme of brand.themes.slice(1)) assert.ok(css.includes(`[data-theme=${theme.id}]{--sign:${theme.sign}`));
 });
+
+test('colours that are easy to read also have quiet tones that are easy to read', () => {
+  const [theme] = brand.themes;
+  for (const color of ['#C2410C', '#2E7D32', '#4A5568', '#000000']) {
+    const colors = themeColors({ ...theme, sign: color, onSign: '#FFFFFF', ink: color, paper: '#FFFFFF' });
+    assert.ok(contrast(colors['sign-muted'], color) >= 4.5, `${colors['sign-muted']} on a sign in ${color}`);
+    assert.ok(contrast(colors['sign-line'], color) >= 3, `${colors['sign-line']} on a sign in ${color}`);
+    assert.ok(contrast(colors.muted, '#FFFFFF') >= 4.5, `${colors.muted}, from ${color}, on the paper`);
+  }
+});

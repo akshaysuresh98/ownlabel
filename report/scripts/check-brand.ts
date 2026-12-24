@@ -32,7 +32,7 @@ for (const theme of brand.themes) {
   const check = (value: number, wanted: number, label: string, ...names: string[]) => {
     count++;
     if (value < wanted) {
-      problems.push(`FAIL  ${value.toFixed(1)}, needs ${wanted}: ${label} (${names.map((name) => colors[name]).join(' and ')})`);
+      problems.push(`FAIL  ${value.toFixed(2)}, needs ${wanted}: ${label} (${names.map((name) => colors[name]).join(' and ')})`);
     }
   };
 

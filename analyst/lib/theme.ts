@@ -4,7 +4,7 @@
  */
 
 import type { Brand } from '../brand.config';
-import { contrast, darken, mix, readableOn } from './color';
+import { contrast, darken, mix, quieter, readableOn } from './color';
 
 /** How strongly each supporting tone is printed, as a share of the ink. */
 const TONES = { muted: 0.76, holes: 0.3, line: 0.25 };
@@ -18,7 +18,7 @@ export function themeColors({ theme }: Brand): Record<string, string> {
     band,
     marker,
     alert,
-    muted: mix(ink, paper, TONES.muted),
+    muted: quieter(ink, paper, TONES.muted, [paper, band]),
     holes: mix(ink, paper, TONES.holes),
     line: mix(ink, paper, TONES.line),
     'on-marker': readableOn(marker, [ink, paper]),

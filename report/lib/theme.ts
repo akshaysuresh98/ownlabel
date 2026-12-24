@@ -4,7 +4,7 @@
  */
 
 import type { Brand, Theme } from '../brand.config.ts';
-import { contrast, mix, readableOn, scale } from './color.ts';
+import { contrast, mix, quieter, readableOn, scale } from './color.ts';
 
 /** Steps in the heatmap, from the lowest values to the highest. */
 export const HEAT_STEPS = 6;
@@ -26,11 +26,11 @@ export function themeColors(theme: Theme): Record<string, string> {
     sign,
     'on-sign': onSign,
     /** Quiet text on a sign, and the outline of an empty square there. */
-    'sign-muted': mix(onSign, sign, 0.88),
-    'sign-line': mix(onSign, sign, 0.64),
+    'sign-muted': quieter(onSign, sign, 0.88),
+    'sign-line': quieter(onSign, sign, 0.64, [sign], 3),
     paper,
     ink,
-    muted: mix(ink, paper, 0.7),
+    muted: quieter(ink, paper, 0.7),
     line: mix(ink, paper, 0.2),
     /** Data that isn't the point right now. */
     rest,
