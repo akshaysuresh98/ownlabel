@@ -6,7 +6,7 @@ This is a data analyst without a brand. Visitors add CSV files and ask a questio
 
 When someone asks you to install, start or build this app, do these steps for them. At the end, the app runs on their computer, and you do the analyses. They don't need a key.
 
-1. Check that `node --version` is 26 or later.
+1. Check that `node --version` is 26 or later. Versions 22 and 24 cannot keep the Python away from the network, so don't lower this.
 2. Run `npm install`.
 3. Connect the app to yourself: write the line `AI_PROVIDER=claude-code` into a new file named `.env.local`. If they gave you an API key, take the line for it from `.env.example` instead. If there is a `.env.local` already, keep what is in it.
 4. Run `npm run check:ai`. It gives you one small analysis to do, and prints your answer or what is wrong. That takes a minute or two, and longer the first time, when it downloads Python packages (17 MB).
@@ -51,7 +51,7 @@ Don't stop when a fact is missing. Use values that fit what they said, so that t
 
 ## Where things are
 
-- `server/analyze.ts` handles one question from start to end. `server/python/` runs it: `engine.ts` talks to Claude, `session.ts` and `worker.mjs` run the code in a locked-down process, and `make_chart.py` and `build_report.py` make the pictures and the report. **`instructions.md` there is for the Claude that does an analysis, not for you.**
+- `server/analyze.ts` handles one question from start to end. `server/python/` runs it: `engine.ts` talks to Claude, `session.ts` and `worker.mjs` run the code in a locked-down process with limits on time, memory, output and files, and `make_chart.py` and `build_report.py` make the pictures and the report. **`instructions.md` there is for the Claude that does an analysis, not for you.**
 - `server/ai/` has the two connections to Claude: `claude-code.ts` for Claude Code on this computer, and `claude.ts` for the API. `choose.ts` reads the settings that `.env.example` explains. The store has the same folder, so if `../store/` exists, make every change there too.
 - `lib/` is shared by the page and the server. `lib/report.ts` has the format of a report.
 - `src/charts/` draws charts from data. `src/components/PrintReport.tsx` is the version for paper, and `src/lib/pdf.ts` makes the PDF. A change to a report usually touches all three.

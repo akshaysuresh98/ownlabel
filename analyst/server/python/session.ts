@@ -4,6 +4,7 @@
  */
 
 import { type ChildProcess, fork } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { BASE_PACKAGES, PACKAGE_FOLDER, PYODIDE_FOLDER, packagesFor, preparePackages } from './packages';
 
@@ -13,6 +14,8 @@ const WORKSPACE = '/home/agent/workspace';
 const TIME_LIMIT = 90_000;
 /** Loading Python and pandas takes a few seconds, and longer on a busy or slow computer. */
 const START_LIMIT = 120_000;
+/** What its whole process may use. Python alone gets a MemoryError earlier, which worker.mjs sees to. */
+const MEMORY_LIMIT = 3 * 1024 ** 3;
 
 export interface PythonResult {
   output: string;
@@ -80,12 +83,12 @@ export class PythonSession {
   }
 
   /** Runs code like a cell in a notebook. */
-  async run(code: string, limit = TIME_LIMIT): Promise<PythonResult> {
+  async run(code: string, limit = TIME_LIMIT, memory = MEMORY_LIMIT): Promise<PythonResult> {
     if (!this.worker) await this.start();
     const packages = packagesFor(code);
     await preparePackages(packages);
     try {
-      return await this.ask({ code, packages }, limit);
+      return await this.ask({ code, packages }, limit, memory);
     } catch (error) {
       if (!(error instanceof Stopped)) throw error;
       return { output: `${error.message} Your variables are gone, but the files are still there.`, isError: true };
@@ -98,7 +101,7 @@ export class PythonSession {
     this.worker = null;
   }
 
-  private ask(message: object, limit: number): Promise<PythonResult> {
+  private ask(message: object, limit: number, memory = MEMORY_LIMIT): Promise<PythonResult> {
     const worker = this.worker!;
     return new Promise((resolve, reject) => {
       let errors = '';
@@ -112,6 +115,10 @@ export class PythonSession {
         reject(reason);
       };
       const timer = setTimeout(() => stop(new Stopped(`This took longer than ${limit / 1000} seconds, so it was stopped.`)), limit);
+      // SECURITY: the process is too busy with the code to watch itself, so it is watched from here.
+      const watch = setInterval(() => {
+        if (memoryOf(worker.pid!) > memory) stop(new Stopped('This used too much memory, so it was stopped.'));
+      }, 200);
       const onExit = () => {
         if (errors) console.error(`[analyst] Python stopped: ${errors}`);
         stop(this.isClosed ? new Error('This Python session was closed.') : new Stopped('Python crashed while it ran this.'));
@@ -124,6 +131,7 @@ export class PythonSession {
       };
       const finish = () => {
         clearTimeout(timer);
+        clearInterval(watch);
         worker.off('exit', onExit).off('error', stop).off('message', onAnswer);
         worker.stderr?.off('data', onErrors);
       };
@@ -136,3 +144,13 @@ export class PythonSession {
 
 /** The code was ended, but the session can go on. */
 class Stopped extends Error {}
+
+/** How many bytes of memory a process uses. Only Linux says so in a file, and that is what servers run. */
+function memoryOf(pid: number): number {
+  if (process.platform !== 'linux') return 0;
+  try {
+    return Number(/^VmRSS:\s+(\d+) kB$/m.exec(readFileSync(`/proc/${pid}/status`, 'utf8'))?.[1] ?? 0) * 1024;
+  } catch {
+    return 0; // It has ended.
+  }
+}

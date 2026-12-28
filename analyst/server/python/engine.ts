@@ -12,7 +12,7 @@ import type { AnalysisReport } from '../../lib/report';
 import { chartTheme } from '../../lib/theme';
 import { type Result, type Tool, startConversation } from '../ai/conversation';
 import { AiProblem } from '../ai/problems';
-import { readCloudFile } from '../download';
+import { MAX_BYTES, readCloudFile } from '../download';
 import { settings } from '../env';
 import { loadWorkspace, saveWorkspace } from '../output';
 import { Problem } from '../problems';
@@ -26,6 +26,8 @@ const MAX_MINUTES = 30;
 /** Each analysis needs about 400 MB of memory. */
 const MAX_AT_ONCE = 3;
 const MAX_SHOWN = 12_000;
+/** For all files of an analysis together. More would not fit into the memory that Python gets. */
+const MAX_DATA = 2 * MAX_BYTES;
 const REPORT = 'data/report.json';
 
 const TOOL: Tool = {
@@ -169,7 +171,13 @@ function goBackTo(id: string): { files: Map<string, Buffer>; earlier: AnalysisRe
 
 async function stageFiles({ inlineFiles, cloudFiles, signal }: Job): Promise<Map<string, Buffer>> {
   const files = new Map(inlineFiles.map(({ name, content }) => [`data/${name}`, Buffer.from(content)]));
-  for (const { name, ref } of cloudFiles) files.set(`data/${name}`, await readCloudFile(ref, signal));
+  let size = 0;
+  for (const { name, ref } of cloudFiles) {
+    const content = await readCloudFile(ref, signal);
+    size += content.length;
+    if (size > MAX_DATA) throw new Problem(`Together, these files are over ${MAX_DATA / 1024 / 1024} MB, which is too much for this server. Add fewer of them.`, 413);
+    files.set(`data/${name}`, content);
+  }
   return files;
 }
 
