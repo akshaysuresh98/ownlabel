@@ -9,7 +9,8 @@ import { settings } from './env';
 import { type GcsObjectRef, buildGcsObjectMediaUrl, formatGcsUri, mayUseServiceAccount } from './gcs';
 import { Problem } from './problems';
 
-const MAX_BYTES = 200 * 1024 * 1024;
+const MB = 1024 * 1024;
+export const MAX_BYTES = 200 * MB;
 
 /**
  * The access token of the service account that this server runs as on Google Cloud.
@@ -46,7 +47,7 @@ async function requestFile(ref: GcsObjectRef, signal?: AbortSignal): Promise<Res
 }
 
 /** Reads a file for the Python on this server, which has no network of its own. */
-export async function readCloudFile(ref: GcsObjectRef, signal: AbortSignal): Promise<Buffer> {
+export async function readCloudFile(ref: GcsObjectRef, signal: AbortSignal, maxBytes = MAX_BYTES): Promise<Buffer> {
   const address = formatGcsUri(ref);
   let file: Response;
   try {
@@ -59,9 +60,22 @@ export async function readCloudFile(ref: GcsObjectRef, signal: AbortSignal): Pro
   if (!file.ok) {
     throw new Problem(`${address} could not be read (${file.status}). Check the address, and that this server is allowed to read it.`, 502);
   }
-  const tooLarge = new Problem(`${address} is over ${MAX_BYTES / 1024 / 1024} MB, which is too large for this server.`, 413);
-  if (Number(file.headers.get('content-length')) > MAX_BYTES) throw tooLarge;
-  const content = Buffer.from(await file.arrayBuffer());
-  if (content.length > MAX_BYTES) throw tooLarge;
-  return content;
+  const tooLarge = new Problem(`${address} is over ${Math.round(maxBytes / MB)} MB, which is too large for this server.`, 413);
+  if (Number(file.headers.get('content-length')) > maxBytes) {
+    await file.body?.cancel();
+    throw tooLarge;
+  }
+  // SECURITY: a compressed file can be small on the way and huge here, so count while it unpacks.
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  const reader = file.body?.getReader();
+  for (let part = await reader?.read(); part?.value; part = await reader?.read()) {
+    size += part.value.length;
+    if (size > maxBytes) {
+      await reader?.cancel();
+      throw tooLarge;
+    }
+    parts.push(part.value);
+  }
+  return Buffer.concat(parts);
 }

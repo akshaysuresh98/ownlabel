@@ -21,10 +21,19 @@ const HOME = '/home/agent';
 const WORKSPACE = `${HOME}/workspace`;
 /** More than this is never shown, so it is not kept. */
 const MAX_OUTPUT = 200_000;
-/** Larger files stay in the session and are not sent back. */
-const MAX_FILE = 100 * 1024 * 1024;
+/** What all files together may take up on the way back. Larger ones stay in the session. */
+const MAX_FILES = 100 * 1024 * 1024;
+/** When Python wants more memory than this, it gets a MemoryError and can go on. */
+const MAX_MEMORY = 2 * 1024 ** 3;
 
 const [pyodideFolder, packageFolder] = process.argv.slice(2);
+
+// Without this, Python could grow to 4 GB. Pyodide takes an error here as "no more memory".
+const { grow } = WebAssembly.Memory.prototype;
+WebAssembly.Memory.prototype.grow = function (pages) {
+  if (this.buffer.byteLength + pages * 65_536 > MAX_MEMORY) throw new RangeError('This is all the memory that Python gets.');
+  return grow.call(this, pages);
+};
 
 // Pyodide looks these numbers up through an old call that the permission flags block.
 process.binding = () => ({ fs: constants });
@@ -40,13 +49,21 @@ const python = await loadPyodide({
 const { FS } = python;
 
 let output = '';
-const print = {
-  batched: (text) => {
-    if (output.length < MAX_OUTPUT) output += `${text}\n`;
-  },
+/** Keeps what fits. Python goes on as if the rest had been printed too. */
+const show = (text) => {
+  output += text.slice(0, MAX_OUTPUT - output.length);
 };
-python.setStdout(print);
-python.setStderr(print);
+const printer = () => {
+  const decoder = new TextDecoder();
+  return {
+    write(bytes) {
+      show(decoder.decode(bytes, { stream: true }));
+      return bytes.length;
+    },
+  };
+};
+python.setStdout(printer());
+python.setStderr(printer());
 python.setStdin({ error: true });
 
 FS.mkdirTree(WORKSPACE);
@@ -81,7 +98,11 @@ function readFiles(folder, found = new Map()) {
 function takeChanges() {
   const now = readFiles(WORKSPACE);
   const nameOf = (file) => file.slice(WORKSPACE.length + 1);
-  const changed = [...now].filter(([file, { mark, size }]) => size <= MAX_FILE && known.get(file)?.mark !== mark);
+  // The small ones first, so that the report always gets through.
+  let total = 0;
+  const changed = [...now]
+    .sort(([, a], [, b]) => a.size - b.size)
+    .filter(([file, { mark, size }]) => (total += size) <= MAX_FILES && known.get(file)?.mark !== mark);
   const removed = [...known.keys()].filter((file) => !now.has(file));
   known = now;
   return {
@@ -104,8 +125,12 @@ async function run(code, packages) {
     if (packages.length) await python.loadPackage(packages, { messageCallback: () => {} });
     await evaluate(code, python.globals);
   } catch (error) {
+    // Python cannot go on after this. session.ts notices that the process has ended, and starts a new one.
+    if (error?.pyodide_fatal_error) process.exit(1);
     isError = true;
-    print.batched(readError(error));
+    // The error is worth more than the end of a long output.
+    const problem = readError(error).slice(0, 20_000);
+    output = `${output.slice(0, MAX_OUTPUT - problem.length)}${output && !output.endsWith('\n') ? '\n' : ''}${problem}\n`;
   }
   return { output, isError, ...takeChanges() };
 }
