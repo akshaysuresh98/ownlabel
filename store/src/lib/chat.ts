@@ -15,6 +15,8 @@ const PROBLEMS: Record<string, string> = {
     ? 'The assistant is not connected to Claude yet. Ask Claude Code to connect it, or look into .env.example. Then restart the server.'
     : 'The assistant is not available right now. Everything else in the shop still works.',
   too_many_messages: 'That was a lot of questions at once. Wait a minute, then send this one again.',
+  daily_limit: 'The assistant has answered all the questions it can today. It is back tomorrow, and everything else in the shop still works.',
+  declined: 'The assistant declined to answer this. Ask it in another way, or ask about something else.',
 };
 
 const FALLBACK = 'That question did not get through. Try sending it again.';

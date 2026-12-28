@@ -4,7 +4,7 @@ dist
 output
 # Python packages, downloaded once
 .python
-.env
-.env.local
+.env*
+!.env.example
 *.log
 .DS_Store

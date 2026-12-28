@@ -5,14 +5,18 @@
 
 import { chooseAi } from './ai/choose';
 import { loadEnvFiles } from './ai/env-files';
+import { readDailyLimit } from './rate-limit';
 
 loadEnvFiles();
 
 const { env } = process;
+const ai = chooseAi();
 
 /** Everything the server reads from the environment. .env.example explains each one. */
 export const settings = {
   port: Number(env.PORT) || 3000,
-  ai: chooseAi(),
+  ai,
+  // Each answer from the API costs money, so there is a limit even when nobody thought of one.
+  dailyLimit: readDailyLimit(env.DAILY_QUOTA_LIMIT, ai.kind === 'claude' ? 200 : null),
   trustProxy: Number(env.TRUST_PROXY) || 0,
 };

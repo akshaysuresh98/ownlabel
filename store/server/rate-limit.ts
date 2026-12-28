@@ -26,3 +26,27 @@ export function rateLimit({ limit, windowMs }: { limit: number; windowMs: number
     next();
   };
 }
+
+/**
+ * Counts everyone's questions of a day together, so that a busy day cannot get
+ * expensive. Gives false once the limit is reached. A restart starts the count again.
+ */
+export function dailyLimit(limit: number | null, now = () => new Date()): () => boolean {
+  let day = '';
+  let used = 0;
+  return () => {
+    if (limit === null) return true;
+    const today = now().toISOString().slice(0, 10);
+    if (today !== day) [day, used] = [today, 0];
+    if (used >= limit) return false;
+    used++;
+    return true;
+  };
+}
+
+/** Reads DAILY_QUOTA_LIMIT. `none` switches the limit off, and a slip of the pen leaves the usual one in place. */
+export function readDailyLimit(value: string | undefined, usual: number | null): number | null {
+  const text = value?.trim().toLowerCase() ?? '';
+  if (text === 'none') return null;
+  return /^\d+$/.test(text) ? Number(text) : usual;
+}

@@ -8,9 +8,10 @@
 import { createServer } from 'node:http';
 import path from 'node:path';
 import express from 'express';
+import { Declined } from './server/ai/problems';
 import { LIMITS, answer, cleanHistory } from './server/assistant';
 import { settings } from './server/env';
-import { rateLimit } from './server/rate-limit';
+import { dailyLimit, rateLimit } from './server/rate-limit';
 
 const { ai, port } = settings;
 const isDev = process.argv.includes('--dev');
@@ -20,6 +21,7 @@ const TIME_LIMIT = 90_000;
 async function start() {
   const app = express();
   const server = createServer(app);
+  const takeFromToday = dailyLimit(settings.dailyLimit);
   app.disable('x-powered-by');
   app.set('trust proxy', settings.trustProxy);
   app.use(express.json({ limit: '64kb' }));
@@ -38,6 +40,10 @@ async function start() {
       res.status(503).json({ error: 'not_configured' });
       return;
     }
+    if (!takeFromToday()) {
+      res.status(429).json({ error: 'daily_limit' });
+      return;
+    }
     const controller = new AbortController();
     res.on('close', () => controller.abort());
     try {
@@ -48,6 +54,10 @@ async function start() {
     } catch (error) {
       // Nobody is waiting for the answer any more.
       if (controller.signal.aborted) return;
+      if (error instanceof Declined) {
+        res.status(422).json({ error: 'declined' });
+        return;
+      }
       console.error('[store] Assistant request failed:', error);
       res.status(502).json({ error: 'assistant_failed' });
     }

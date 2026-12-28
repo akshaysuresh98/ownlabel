@@ -8,6 +8,9 @@ import type { Options } from './conversation';
 /** An error with a message that says what went wrong and what to do about it. */
 export class AiProblem extends Error {}
 
+/** A safety check stopped the answer. The same question is usually declined again. */
+export class Declined extends AiProblem {}
+
 const MAX_TRIES = 3;
 
 /**
