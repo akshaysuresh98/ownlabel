@@ -11,11 +11,12 @@ import { formatMoney } from '../lib/format';
 import type { Ai } from './ai/choose';
 import { type Message, startConversation } from './ai/conversation';
 
-export const LIMITS = { messageLength: 1000, historyTurns: 20 };
+/** What one question can cost. The tokens include the thinking, and an answer here needs a few hundred. */
+export const LIMITS = { messageLength: 1000, historyTurns: 20, answerTokens: 8000 };
 
 /** Answers a shopper. */
 export async function answer(ai: Ai, history: Message[], message: string, signal: AbortSignal): Promise<string> {
-  const reply = await startConversation({ ai, instructions: assistantInstructions(), history, effort: 'low', signal }).send(message);
+  const reply = await startConversation({ ai, instructions: assistantInstructions(), history, effort: 'low', maxTokens: LIMITS.answerTokens, signal }).send(message);
   return reply.text;
 }
 

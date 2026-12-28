@@ -7,21 +7,19 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import type { Call, Conversation, Options, Result } from './conversation';
-import { AiProblem, explain, untilWhole } from './problems';
+import { AiProblem, Declined, explain, untilWhole } from './problems';
 
-type Message = Anthropic.Beta.BetaMessage;
-type MessageParam = Anthropic.Beta.BetaMessageParam;
+type Message = Anthropic.Message;
+type MessageParam = Anthropic.MessageParam;
 
 export function claude(options: Options): Conversation {
-  const { ai, instructions, history = [], tool, effort = 'medium', signal, onText, onThinking } = options;
+  const { ai, instructions, history = [], tool, effort = 'medium', maxTokens = 64_000, signal, onText, onThinking } = options;
   const client = new Anthropic();
   const isOlderModel = /-4-[0-5]\b/.test(ai.model);
-  /** If a safety check declines a request by mistake, another Claude model answers it. */
-  const canFallBack = /^claude-(fable|mythos|opus|sonnet)-5/.test(ai.model);
 
-  const request: Omit<Anthropic.Beta.MessageCreateParamsNonStreaming, 'messages'> = {
+  const request: Omit<Anthropic.MessageCreateParamsNonStreaming, 'messages'> = {
     model: ai.model,
-    max_tokens: 64_000,
+    max_tokens: maxTokens,
     system: instructions,
     cache_control: { type: 'ephemeral' },
     ...(tool && {
@@ -41,7 +39,6 @@ export function claude(options: Options): Conversation {
       ],
     }),
     ...(!isOlderModel && { thinking: { type: 'adaptive' as const, display: 'summarized' as const }, output_config: { effort } }),
-    ...(canFallBack && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }),
   };
 
   // Only ever added to: Claude's own messages have to go back exactly as they came.
@@ -49,7 +46,7 @@ export function claude(options: Options): Conversation {
 
   async function ask(onStart: () => void): Promise<Message> {
     try {
-      const stream = client.beta.messages.stream({ ...request, messages }, { signal });
+      const stream = client.messages.stream({ ...request, messages }, { signal });
       stream.on('connect', onStart);
       if (onText) stream.on('text', (text) => onText(text));
       if (onThinking) stream.on('thinking', (text) => onThinking(text));
@@ -73,7 +70,8 @@ export function claude(options: Options): Conversation {
         case 'stop_sequence':
           return { text, calls: [] };
         case 'refusal':
-          throw new AiProblem('Claude declined to answer this. Ask it in another way.');
+          // It ends here. The API could pass the question on to another model, but only when it is asked to.
+          throw new Declined('Claude declined to answer this. Ask it in another way.');
         default:
           // Cut off, so a call in this answer may be half finished.
           throw new AiProblem(`Claude stopped before the answer was finished (${message.stop_reason}). Ask something narrower.`);

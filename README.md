@@ -50,7 +50,7 @@ The store and the analyst open at http://localhost:3000, and the report at http:
 To begin a project with only one of them, copy its folder:
 
 ```sh
-npx giget@latest gh:akshaysuresh98/ownlabel/store my-shop
+npx giget@3.3.2 gh:akshaysuresh98/ownlabel/store my-shop
 ```
 
 ## Make it yours
@@ -72,7 +72,7 @@ The store's assistant and the analyst can reach Claude in two ways. Claude Code 
 | Claude Code on your computer | Only you. The app uses the account that Claude Code is signed in to, and opens on no other computer | `AI_PROVIDER=claude-code` |
 | Claude's API | Everyone who can open your site. You pay for each answer | `ANTHROPIC_API_KEY=` and [your key](https://platform.claude.com/settings/keys) |
 
-`npm run check:ai` asks Claude a question and tells you if it works. `AI_MODEL` picks another model than the usual one. To use the API without making a key, write `AI_PROVIDER=claude` and sign in:
+`npm run check:ai` asks Claude a real question the way that you filled in, and tells you if it works. To try the other way, change `.env.local` and run it again. With the API, each run costs a little. `AI_MODEL` picks another model than the usual one. To use the API without making a key, write `AI_PROVIDER=claude` and sign in:
 
 ```sh
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
@@ -80,8 +80,10 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 Good to know:
 
-- **The analyst runs Python that Claude writes.** It does that on your computer or server, in a locked-down process. [What that means for a public site](analyst/README.md#before-you-put-it-online)
-- **Claude Opus 5.6 is the usual model for the API.** It needs an Anthropic account that keeps data for 30 days. If a safety check declines a question, another Claude model answers it.
+- **The analyst runs Python that Claude writes.** It does that on your computer or server, in a locked-down process with a limit on time and memory. [What that means for a public site](analyst/README.md#before-you-put-it-online)
+- **Claude Opus 5.6 is the usual model for the API**, as `claude-opus-5-6`. It needs an Anthropic account that keeps data for 30 days.
+- **If a safety check declines a question, the app says so.** It does not pass the question on to another model.
+- **With the API, each app has a daily limit.** The store answers 200 questions and the analyst 50, for all visitors together. `DAILY_QUOTA_LIMIT` changes that.
 - **Claude Code has been tried with a live account.** The API has only been tested against a stand-in that answers like it. If it gives you trouble, please open an issue.
 
 ## Check your changes
@@ -93,7 +95,7 @@ npm run check:brand
 npm run build
 ```
 
-None of these asks Claude anything. GitHub runs them for every push.
+None of these asks Claude anything. GitHub runs them for each pull request and each push to `main`.
 
 ## Licence
 

@@ -12,7 +12,7 @@ import { MAX_FILES } from './lib/limits';
 import type { ServerStatus } from './lib/events';
 import { analyze } from './server/analyze';
 import { settings } from './server/env';
-import { DailyLimit } from './server/limit';
+import { DailyLimit, visitorLimit } from './server/limit';
 import { noticeFor } from './server/notice';
 import { removeOldOutput, serveChart } from './server/output';
 import { engine } from './server/python/engine';
@@ -28,6 +28,8 @@ async function start() {
   const server = createServer(app);
   app.disable('x-powered-by');
   app.set('trust proxy', settings.trustProxy);
+  // Before the files are read, because reading them takes work too.
+  app.use('/api/analyze', visitorLimit({ limit: 10, windowMs: 10 * 60_000 }));
   // Room for every file at its largest, with its quotes and line breaks escaped.
   app.use(express.json({ limit: `${Math.round(MAX_FILES * 1.5)}mb` }));
 

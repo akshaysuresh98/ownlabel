@@ -48,6 +48,8 @@ export interface Options {
   tool?: Tool;
   /** How long to think. Claude Code decides that itself. */
   effort?: 'low' | 'medium';
+  /** The most that one answer may cost, in tokens, with its thinking. Claude Code decides that itself. */
+  maxTokens?: number;
   signal?: AbortSignal;
   onText?(text: string): void;
   onThinking?(text: string): void;

@@ -20,7 +20,7 @@ There is no payment yet. The checkout is a finished layout with its fields switc
 
 Ask Claude Code to install this app. It finds the steps in `CLAUDE.md`, and also becomes the shop's assistant, without a key.
 
-To do it by hand, you need [Node.js](https://nodejs.org) 22 or later.
+To do it by hand, you need [Node.js](https://nodejs.org) 22.18 or later.
 
 ```sh
 npm install
@@ -54,7 +54,7 @@ Copy `.env.example` to `.env.local` and fill in one of the two choices in it. Ru
 - **Claude Code on your computer** answers with the account that it is signed in to. That is for your own use, so the shop then opens only on your computer.
 - **Claude's API** needs a key, and you pay for each answer. Take it for a shop that has customers.
 
-With each question, the assistant gets your product list and the voice that you describe in `brand.config.ts`. A visitor can ask 20 questions a minute. To do without it, set `assistant.enabled` to `false`.
+With each question, the assistant gets your product list and the voice that you describe in `brand.config.ts`. A visitor can ask 20 questions a minute. With the API, the assistant answers 200 questions a day for all visitors together, and starts again at midnight UTC or when the server restarts. Set `DAILY_QUOTA_LIMIT` to another number to change that. If a safety check declines a question, the assistant says so. To do without the assistant, set `assistant.enabled` to `false`.
 
 ## Put it online
 
